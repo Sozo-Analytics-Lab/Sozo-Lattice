@@ -83,4 +83,10 @@ A plastic's solubility parameter δ is what plastics engineers use to judge whic
 
 ## Changes after registration
 
-None yet.
+Changes made at Gate G1 (8 December 2026), before any model was trained. Run data is in `eval/g1_report.json` and `eval/g1_leakage.json`. Training reads targets from `data/targets.csv.gz`, written by the same aggregation, so it cannot drift from this manifest. The R1 model must not coalesce the parallel edges that vinyl units produce between head and tail, and must not add self-loops beyond the periodic ones.
+
+1. **Repeat-unit source.** The unit is read from PolyOmics' `smiles_1` column. For 28,159 single-unit rows, `smiles_list` omits the `*` attachment points while `smiles_1` carries them.
+2. **One repeat unit.** "Homopolymer" now also requires `smiles_list` to hold a single unit. This drops 47 rows that list two units while `smiles_2` is empty.
+3. **Ladder polymers.** 519 rows (472 unique units) have four attachment points. They fail the two-attachment rule and are excluded, as the rule already implied. Valid graphs are 99.59% of single-unit rows. `_parse` also rejects disconnected units; none occur.
+4. **A harder test subset, reported alongside the main test.** Butina clustering ties each member to its cluster centre, so two near neighbours can still fall in different splits. In a 2,000-unit sample, 77.6% of test units have a training unit at oligomer Tanimoto ≥ 0.6. Every calibration and test unit's exact nearest-training similarity is stored in the manifest (`nearest_train_sim`). R1 and R2 are also reported on the hard subset: the 1,802 of 8,184 test units with no training unit at Tanimoto ≥ 0.6. On that subset, R2 is a stress test under similarity shift, because the calibration quantiles come from the full calibration split. The R1 claim on the full test split is unchanged; the subset results are reported, not claimed.
+5. **Sim2Real set.** Of the 275 Gold and Yellow LAMALAB polymers, 269 parse. 73 match a unit in train, validation or calibration and are removed, as registered. The check runs on the remaining 196: 5 in test and 191 not in PolyOmics.

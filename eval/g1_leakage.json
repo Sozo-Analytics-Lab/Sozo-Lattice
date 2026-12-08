@@ -1,0 +1,39 @@
+{
+  "units": 82441,
+  "duplicate_canonical": 0,
+  "clusters_spanning_splits": 0,
+  "heldout_exact_in_splits": 0,
+  "heldout_max_similarity_in_splits": 0.4912,
+  "validation_nearest_train_similarity": {
+    "sampled": 2000,
+    "median": 0.7047,
+    "p90": 0.8611,
+    "share_at_or_above_0.6": 0.7555,
+    "share_exact_1.0": 0.0
+  },
+  "calibration_nearest_train_similarity": {
+    "sampled": 2000,
+    "median": 0.6977,
+    "p90": 0.8478,
+    "share_at_or_above_0.6": 0.7315,
+    "share_exact_1.0": 0.0
+  },
+  "test_nearest_train_similarity": {
+    "sampled": 2000,
+    "median": 0.7143,
+    "p90": 0.8571,
+    "share_at_or_above_0.6": 0.776,
+    "share_exact_1.0": 0.0
+  },
+  "lamalab_gold_yellow": {
+    "rows": 275,
+    "parsed": 269,
+    "matched_by_split": {
+      "train": 54,
+      "validation": 8,
+      "calibration": 11,
+      "test": 5
+    },
+    "unmatched": 197
+  }
+}

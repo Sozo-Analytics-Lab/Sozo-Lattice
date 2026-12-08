@@ -1,0 +1,74 @@
+{
+  "seed": 20261208,
+  "rows_total": 176096,
+  "rows_smiles_2_empty": 125432,
+  "rows_single_unit": 125385,
+  "rows_valid_graph": 124866,
+  "valid_graph_fraction": 0.99586,
+  "invalid_reasons_unique_units": {
+    "4 attachment points": 472
+  },
+  "invalid_reasons_rows": {
+    "4 attachment points": 519
+  },
+  "unique_units": 84093,
+  "target_counts": {
+    "tg": 51793,
+    "density": 84093,
+    "bulk_modulus": 84092,
+    "thermal_conductivity": 72835,
+    "sp_total": 62831
+  },
+  "removed_heldout_family": 1652,
+  "butina_seconds": 239.0,
+  "clusters": 17410,
+  "largest_cluster": 1228,
+  "singleton_clusters": 9683,
+  "hard_subset": {
+    "calibration": {
+      "units": 8783,
+      "nearest_train_below_0.6": 2329
+    },
+    "test": {
+      "units": 8184,
+      "nearest_train_below_0.6": 1802
+    }
+  },
+  "split_units": {
+    "train": 57287,
+    "validation": 8187,
+    "calibration": 8783,
+    "test": 8184
+  },
+  "split_target_counts": {
+    "train": {
+      "tg": 35545,
+      "density": 57287,
+      "bulk_modulus": 57287,
+      "thermal_conductivity": 49844,
+      "sp_total": 42835
+    },
+    "validation": {
+      "tg": 4688,
+      "density": 8187,
+      "bulk_modulus": 8187,
+      "thermal_conductivity": 7037,
+      "sp_total": 6033
+    },
+    "calibration": {
+      "tg": 5586,
+      "density": 8783,
+      "bulk_modulus": 8782,
+      "thermal_conductivity": 7369,
+      "sp_total": 6521
+    },
+    "test": {
+      "tg": 4860,
+      "density": 8184,
+      "bulk_modulus": 8184,
+      "thermal_conductivity": 7032,
+      "sp_total": 6139
+    }
+  },
+  "seconds": 436.0
+}
