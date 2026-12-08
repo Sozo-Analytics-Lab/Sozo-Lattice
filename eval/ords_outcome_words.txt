@@ -1,0 +1,31 @@
+# Words removed from ORDS problem text before the secondary R4 model (pre-registered, 2026-12-08).
+# They report the result of the repair or the action taken, which volunteers often write after the attempt.
+# Symptom words ("not working", "battery life", "missing parts") are kept.
+fixed
+repaired
+mended
+sorted
+solved
+resolved
+successful
+successfully
+replaced
+unrepairable
+irreparable
+scrap
+scrapped
+disposed
+recycled
+advised
+referred
+ordered
+cleaned
+soldered
+resoldered
+glued
+tightened
+rewired
+reassembled
+lubricated
+swapped
+binned

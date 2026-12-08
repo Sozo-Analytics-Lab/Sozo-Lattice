@@ -1,0 +1,42 @@
+# Data licences
+
+Sozo Lattice v1.2 trains, evaluates and publishes only on sources whose terms allow it. Each row was checked against the source's own licence text on 8 December 2026.
+
+## Used
+
+| Source | What we use | Licence | Role in v1.2 | Published from it |
+|---|---|---|---|---|
+| [PolyOmics](https://huggingface.co/datasets/yhayashi1986/PolyOmics), RadonPy Consortium, DOI 10.57967/hf/7475 | `all_data.parquet`: MD-simulated properties of 100k+ polymers. Separate `chi_parameter/*.csv` files hold polymer-solvent χ for 93,331 polymers; the card states these were estimated by machine-learning models, so we treat them as an upstream ML surrogate | CC BY 4.0 | Training targets for the material encoder (MD properties). χ is used for reported comparisons only | Encoder weights and split manifest, with full attribution in `NOTICE.md` |
+| [Curated Glass Transition Temperature for Polymers](https://zenodo.org/records/15210035), LAMALAB / PolyMetriX, DOI 10.5281/zenodo.15210035 | Experimental Tg with source and reliability | CC BY 4.0 | Evaluation only: does simulated physics transfer to measured Tg | Metrics only; the data is never redistributed |
+| [Open Repair Alliance data](https://github.com/openrepair/data), ORDS v0.3 | Community repair records: product category, age, fault text, repair status | CC BY-SA 4.0 | Repair-outcome prior | The prior table and its model, under CC BY-SA 4.0 (share-alike) |
+| Surface energy of common polymers | Critical surface tension values compiled from primary literature, one citation per row | Values are facts; our table is CC0 | Adhesive viability rule | `data/surface_energy.csv` |
+| Resin identification codes | ISO 1043-1 abbreviations mapped to repeat units | Abbreviations are facts; our table is CC0 | Photo or code to polymer | `data/resin_codes.csv` |
+| Harare marking photos | Photos of moulded resin markings, taken by the Sozo team | Owned by Sozo Analytics Lab | Evaluation of photo-to-polymer | Photos and labels, CC BY 4.0 |
+
+## Excluded
+
+| Source | Why |
+|---|---|
+| polyBERT and polyOne | Released for academic research use only |
+| PoLyInfo (NIMS MatNavi) | Terms prohibit bulk download and redistribution |
+| PI1M and models pretrained on it (TransPolymer) | The repository carries an MIT `LICENSE`, but its README says "Data for academic purpose only", and the structures derive from PoLyInfo. Left out |
+| NeurIPS Open Polymer Prediction 2025 data | Governed by Kaggle competition rules |
+| MINC and MINC-2500 | Non-commercial research only |
+| QM9 and ZINC250k (used by v1) | Openly usable, but they carry no measured durability or sustainability label. v1's scores were formula proxies and are retired |
+
+## Licences of what we publish
+
+- Code: MIT (this repository's `LICENSE`).
+- Material encoder weights: CC BY 4.0, attributing the RadonPy Consortium's PolyOmics.
+- Repair-outcome prior and its weights: CC BY-SA 4.0, attributing the Open Repair Alliance. They live in `ords_prior/` with their own `LICENSE`; the repository's MIT licence does not cover that folder. Only the metadata model is published. The text model's vocabulary and weights are kept private, because problem notes can carry personal details.
+- Our tables and photos: as listed above.
+
+## Attribution
+
+`NOTICE.md` carries the full CC BY 4.0 attribution for PolyOmics: © 2026 The RadonPy Consortium, licence https://creativecommons.org/licenses/by/4.0/, DOI 10.57967/hf/7475, and a statement of changes (filtered to homopolymers, canonicalised, deduplicated, split, used as training targets). Every released weight file and manifest points to it.
+
+## Citations
+
+- R. Yoshida, Y. Hayashi, et al. *Omics-scale polymer computational database transferable to real-world artificial intelligence applications*. arXiv:2511.11626 (2025). Dataset DOI 10.57967/hf/7475.
+- LAMALAB. *Curated Glass Transition Temperature for Polymers*. Zenodo, DOI 10.5281/zenodo.15210035.
+- Open Repair Alliance. Open Repair Data Standard v0.3 datasets. github.com/openrepair/data.

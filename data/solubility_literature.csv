@@ -1,0 +1,11 @@
+name,delta_mpa05,range_low,range_high,source
+PE,16.2,15.8,18.0,"Barton, CRC Handbook of Polymer-Liquid Interaction Parameters and Solubility Parameters (1990)"
+PP,16.6,16.2,19.2,"Barton (1990)"
+PTFE,12.7,12.7,16.7,"Barton (1990)"
+PS,18.5,17.4,22.5,"Barton (1990), preferred value"
+PVC,19.5,19.2,22.5,"Barton (1990)"
+PMMA,19.0,18.3,26.3,"Barton (1990), preferred value"
+PC,19.6,19.2,22.2,"Barton (1990), experimental average"
+PET,20.5,20.0,23.5,"Barton (1991), CRC Handbook of Solubility Parameters and Other Cohesion Parameters, 2nd ed."
+PA6,26.6,23.2,27.9,"Barton (1990), experimental average"
+POM,21.8,21.6,22.7,"Hansen, Hansen Solubility Parameters: A User's Handbook, 2nd ed. (2007)"

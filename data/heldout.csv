@@ -1,0 +1,11 @@
+name,psmiles,crystallinity
+PE,*CC*,semicrystalline
+PP,*CC(*)C,semicrystalline
+PTFE,*C(F)(F)C(*)(F)F,semicrystalline
+PS,*CC(*)c1ccccc1,amorphous
+PVC,*CC(*)Cl,amorphous
+PMMA,*CC(*)(C)C(=O)OC,amorphous
+PC,*Oc1ccc(cc1)C(C)(C)c1ccc(cc1)OC(*)=O,amorphous
+PET,*OCCOC(=O)c1ccc(cc1)C(*)=O,semicrystalline
+PA6,*NCCCCCC(*)=O,semicrystalline
+POM,*CO*,semicrystalline
