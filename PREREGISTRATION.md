@@ -165,3 +165,10 @@ Changes made on 9 December 2026, before any R5 photo was collected and before an
 
     R6 will not run as registered in change 9. A redesign will be registered as a new change before any run. Its candidate is a within-category contrast: structural against non-structural faults, with category fixed effects.
 
+
+Change made at Gate G5 (9 December 2026), after every registered result was published. No model was retrained and no registered number changed:
+
+12. **Fields added to `eval/g2_results.json`.** The G5 audit found two Sim2Real numbers quoted in the model card that sat only in `eval/g2_extra.json`.
+    - `sim2real_tg.mean_bias_K` (139.66 K) and `sim2real_tg.unmapped_mae_K` (142.07 K) were recomputed on CPU from the committed `weights/lattice_v1_2_encoder.pt` with the same `sim2real` routine, which now also returns them. The rerun reproduced every existing `sim2real_tg` field: n, Spearman ρ and the mapped MAE to the 6th digit, and n_fit and n_eval exactly.
+    - `n_per_target` gives the non-missing target count per target for the test split, the hard subset and the calibration split, counted from `data/targets.csv.gz`.
+    - `scripts/evaluate.py` checks all of these fields.

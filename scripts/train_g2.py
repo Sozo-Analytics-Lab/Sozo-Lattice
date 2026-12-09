@@ -242,6 +242,7 @@ def sim2real(df, lamalab_csv, gnn, lgbm, mu, sd, dev):
     j = TARGETS.index("tg")
     pred = (gnn_predict(gnn, ev, mu, sd, dev)[:, j] if gnn is not None else lgbm_predict(lgbm, ev)[:, j])
     rho = float(spearmanr(pred, ev["exp_tg"]).correlation)
+    resid = pred - ev["exp_tg"].to_numpy()   # unmapped: MD-scale prediction against measured Tg
     # Linear map on a 50/50 split of Butina clusters (seed 20261208).
     from rdkit import DataStructs
     from rdkit.ML.Cluster import Butina
@@ -257,7 +258,8 @@ def sim2real(df, lamalab_csv, gnn, lgbm, mu, sd, dev):
     a, b = np.polyfit(pred[fit], ev["exp_tg"].to_numpy()[fit], 1)
     mapped_mae = float(np.mean(np.abs(a * pred[~fit] + b - ev["exp_tg"].to_numpy()[~fit])))
     return {"n": int(len(ev)), "spearman_rho": rho, "linear_map": {"slope": float(a), "intercept": float(b)},
-            "mapped_mae_K": mapped_mae, "n_fit": int(fit.sum()), "n_eval": int((~fit).sum())}
+            "mapped_mae_K": mapped_mae, "n_fit": int(fit.sum()), "n_eval": int((~fit).sum()),
+            "mean_bias_K": float(np.mean(resid)), "unmapped_mae_K": float(np.mean(np.abs(resid)))}
 
 
 def main() -> None:

@@ -1,4 +1,16 @@
 This folder is licensed under the Creative Commons Attribution-ShareAlike 4.0 International licence
-(https://creativecommons.org/licenses/by-sa/4.0/). It contains material derived from the Open Repair Alliance
-datasets (ORDS v0.3, https://github.com/openrepair/data), which are licensed CC BY-SA 4.0.
-The MIT licence at the repository root does not apply to this folder.
+(https://creativecommons.org/licenses/by-sa/4.0/legalcode). The MIT licence at the repository root does not
+apply to this folder.
+
+Attribution. It contains material derived from the Open Repair Alliance datasets: Open Repair Data Standard
+v0.3, aggregate export OpenRepairData_v0.3_aggregate_202607_eee.csv (data to end of July 2026),
+https://github.com/openrepair/data and https://openrepair.org/open-data/downloads/, licensed CC BY-SA 4.0.
+The Open Repair Alliance does not endorse this work.
+
+Changes. fix_rate_prior.csv holds model outputs and record counts. scripts/eval_r4.py made it as follows:
+rows with repair status Fixed, Repairable or End of life were kept; events dated 2026 were dropped; product
+age was binned into age bands; a logistic regression on product category and age band was fitted to events
+dated up to 31 December 2024; its fitted probability of "Fixed" is tabulated for every category and band,
+with the number of training records behind each cell.
+
+Copyright (c) 2026 Sozo Analytics Lab for the changes, under the same licence.

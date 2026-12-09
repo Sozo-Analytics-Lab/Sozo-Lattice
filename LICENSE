@@ -20,4 +20,12 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The MIT licence above does not apply to the ords_prior/ folder, which is licensed CC BY-SA 4.0 (see ords_prior/LICENSE).
+Scope. The MIT licence above covers the source code in this repository. It does not cover:
+
+- ords_prior/, licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). See ords_prior/LICENSE.
+- Material derived from PolyOmics (The RadonPy Consortium, DOI https://doi.org/10.57967/hf/7475), licensed
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): weights/lattice_v1_2_encoder.pt,
+  weights/conformal_quantiles.json, data/split_manifest.csv.gz, data/heldout_removed.csv,
+  data/targets.csv.gz, and the LightGBM baseline models (lgbm_<target>.txt) published as release assets.
+  See NOTICE.md.
+- Third-party facts and tables described in DATA_LICENCES.md, each under the terms listed there.

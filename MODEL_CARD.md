@@ -4,7 +4,7 @@ Sozo Analytics Lab, Harare. December 2026. Pre-registration: `PREREGISTRATION.md
 
 ## Summary
 
-Sozo Lattice v1.2 is a Sim2Real physical prior for repairing plastics. A polymer property encoder, trained on molecular dynamics (MD) simulations from PolyOmics, predicts five properties of a polymer repeat unit with a 90% interval. A SozoGraph competence bridge combines those physics priors with a person's repair record to order repair methods.
+Sozo Lattice v1.2 is a Sim2Real physical prior for repairing plastics. A polymer property encoder, trained on molecular dynamics (MD) simulations from PolyOmics, predicts five properties of a polymer repeat unit, each with an interval at nominal 90% coverage. A SozoGraph competence bridge combines those physics priors with a person's repair record to order repair methods.
 
 It is an ambitious baseline. It shows the direction of the programme: read the material, then predict whether a repair survives. It makes no frontier claim and no field claim. We are seeking funding for a full science team to test it against real repair outcomes.
 
@@ -18,12 +18,12 @@ It is an ambitious baseline. It shows the direction of the programme: read the m
 | Output | Five MD properties, de-standardised with the train-split means and standard deviations stored in the checkpoint |
 | Intervals | Split conformal, one absolute-residual quantile per target at nominal 90%, from the calibration split (`weights/conformal_quantiles.json`) |
 | Training | AdamW, lr 1e-3, cosine schedule, 80 epochs (the cap), best validation at epoch 74. Masked MSE on standardised targets. Seed 20261208 |
-| Compute | One Kaggle Tesla T4, 1,013 s, torch 2.11.0, commit 44b2659 |
+| Compute | One Kaggle Tesla T4, 1,013 s, torch 2.11.0, commit 44b2659 (`eval/g2_results.json`, `eval/g2_extra.json`) |
 | Weights | `weights/lattice_v1_2_encoder.pt`, CC BY 4.0 |
 
 ### Targets and intervals
 
-| Target | Unit | 90% half-width |
+| Target | Unit | Half-width at nominal 90% |
 |---|---|---|
 | `tg` (glass transition) | K | 216.9 |
 | `density` | g/cm³ | 0.0301 |
@@ -44,7 +44,7 @@ The Tg interval is wide. It reflects MD Tg scatter.
 
 ## Evaluation
 
-### R1: property prediction (claim met, 5 of 5)
+### R1: property prediction (claim met, 5 of 5 on the full test split)
 
 Registered claim: the encoder beats LightGBM on oligomer fingerprints on at least 3 of 5 targets, by test MAE.
 
@@ -56,9 +56,19 @@ Registered claim: the encoder beats LightGBM on oligomer fingerprints on at leas
 | Thermal conductivity (W/m/K) | 0.01736 | 0.02140 | 0.03935 | 0.02013 | 0.02680 | 0.05038 |
 | sp_total (MPa^½) | 0.4311 | 0.6296 | 2.5105 | 0.5426 | 0.9119 | 2.7964 |
 
-Test: 8,184 units. Hard subset: the 1,802 test units with no training unit at oligomer Tanimoto 0.6 or above, reported alongside the claim (change 4).
+The registered claim is the full test split: 8,184 units. The hard subset holds the 1,802 test units with no training unit at oligomer Tanimoto 0.6 or above. It was added at G1 (change 4) and is reported outside the claim.
 
-Caveat: LightGBM's Tg model stopped early at 57 trees. Its other targets used 1,125 to 4,625 trees.
+Units with a value for each target (`n_per_target` in `eval/g2_results.json`):
+
+| Target | Test | Hard subset | Calibration |
+|---|---|---|---|
+| Tg | 4,743 | 1,040 | 5,395 |
+| Density | 8,184 | 1,802 | 8,783 |
+| Bulk modulus | 8,184 | 1,802 | 8,782 |
+| Thermal conductivity | 7,032 | 1,560 | 7,368 |
+| sp_total | 6,139 | 1,261 | 6,521 |
+
+Caveat: LightGBM's Tg model stopped early at 57 trees. Its other targets used 1,125 to 4,625 trees (`eval/g2_extra.json`; `evaluate.py --lgbm-dir` checks the counts).
 
 ### R2: interval coverage (claim missed on Tg)
 
@@ -79,7 +89,7 @@ Tg falls outside the band on the conservative side, so R2 is missed. The interva
 196 polymers from the LAMALAB curated set (Gold and Yellow reliability) after removing any unit seen in train, validation or calibration.
 
 - Spearman ρ between predicted MD Tg and experimental Tg: 0.827.
-- MD Tg runs about 140 K hot: mean bias +139.7 K, unmapped MAE 142.1 K. Fast MD cooling rates explain much of this.
+- MD Tg runs about 140 K hot: mean bias +139.7 K, unmapped MAE 142.1 K (both added to `eval/g2_results.json` at G5 from the same checkpoint, change 12). The usual explanation is the fast cooling rate of MD. This run did not test it.
 - After a linear map (slope 0.392, intercept 190.1 K) fitted on a 50/50 cluster split, MAE on the other 98 polymers is 70.6 K.
 
 The encoder ranks real Tg well. Its raw Tg values are on the MD scale and need the map before use as real temperatures.
@@ -95,6 +105,7 @@ Registered claims: Spearman ρ ≥ 0.6 against literature Hildebrand δ for the 
 | Train mean (17.08) | n/a | 3.17 | 2 of 10 |
 
 - One-sided permutation p for ρ = 0.685 at n = 10 is about 0.018.
+- LightGBM ranks the ten better than the GNN (ρ 0.818 against 0.685). The registered claim concerns the GNN alone.
 - The GNN underpredicts 8 of 10. PS (13.1 against 18.5) and PMMA (13.6 against 19.0) are about 5.4 MPa^½ low.
 - Use `sp_total` for ranking only. Its values sit below the experimental scale.
 - PolyOmics holds no `sp_total` for these ten plastics, so there is no simulation ceiling.
@@ -112,7 +123,7 @@ Open Repair Alliance ORDS v0.3, powered products. Label: fixed at the event. Tra
 
 The claim is met. The effect is negligible. Age is missing for 66% of 2025 records. The fitted table ships as `ords_prior/fix_rate_prior.csv`.
 
-A secondary model adding problem-note text reaches Brier 0.161. Notes are often written after the repair and can leak the outcome, even with outcome words removed. This number is a leakage caution only. Its vocabulary and weights are not published.
+A secondary model adding problem-note text reaches Brier 0.161. Notes are often written after the repair and can leak the outcome, even with outcome words removed. This number is a leakage caution only. The outcome-word filter is English, so notes in other languages can still carry outcome words. Its vocabulary and weights are not published.
 
 ### R5: resin marking photos (pending)
 
@@ -149,7 +160,7 @@ Registered in change 9. A pre-run audit found a wrong table citation, two mappin
 
 ## Reproduce
 
-`python scripts/evaluate.py --device cpu` recomputes R1, R2 and R3 from a fresh clone and exits non-zero on any mismatch. Optional flags add LightGBM, Sim2Real and R4. See `README.md`.
+`python scripts/evaluate.py --device cpu` recomputes R1, R2 and R3 from a fresh clone and exits non-zero on any mismatch. Optional flags add LightGBM, Sim2Real and R4. Exact download file names, SHA-256 checks, runtimes and pinned versions (`requirements.txt`) are in `README.md`.
 
 ## Deferred to 2027
 
@@ -163,10 +174,10 @@ Registered in change 9. A pre-run audit found a wrong table citation, two mappin
 
 ## Licences and attribution
 
-- Code: MIT.
-- Encoder weights and split manifest: CC BY 4.0, derived from PolyOmics, © 2026 The RadonPy Consortium, DOI 10.57967/hf/7475 (R. Yoshida, Y. Hayashi, et al., arXiv:2511.11626). Changes are listed in `NOTICE.md`.
-- `ords_prior/`: CC BY-SA 4.0, derived from the Open Repair Alliance ORDS v0.3 data. The repository's MIT licence does not cover it.
-- LAMALAB curated Tg (Zenodo 10.5281/zenodo.15210035, CC BY 4.0): evaluation only, not redistributed.
+- Code: MIT (`LICENSE`, which states its scope).
+- CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), derived from PolyOmics: `weights/lattice_v1_2_encoder.pt`, `weights/conformal_quantiles.json`, `data/targets.csv.gz`, `data/split_manifest.csv.gz`, `data/heldout_removed.csv`, and the LightGBM release assets `lgbm_tg.txt`, `lgbm_density.txt`, `lgbm_bulk_modulus.txt`, `lgbm_thermal_conductivity.txt` and `lgbm_sp_total.txt`. Source: PolyOmics, © 2026 The RadonPy Consortium, https://huggingface.co/datasets/yhayashi1986/PolyOmics, DOI [10.57967/hf/7475](https://doi.org/10.57967/hf/7475); R. Yoshida, Y. Hayashi, et al., arXiv:2511.11626 (2025). Changes are listed in `NOTICE.md`. The RadonPy Consortium does not endorse this work.
+- `ords_prior/`: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), derived from the Open Repair Alliance ORDS v0.3 aggregate export `OpenRepairData_v0.3_aggregate_202607_eee.csv`, https://github.com/openrepair/data. The repository's MIT licence does not cover it. Attribution and changes are in `ords_prior/LICENSE`.
+- Experimental Tg: S. Kunchapu and K. M. Jablonka, *Curated Glass Transition Temperature for Polymers*, Zenodo v4, DOI [10.5281/zenodo.15210035](https://doi.org/10.5281/zenodo.15210035), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Evaluation only, not redistributed. The Sim2Real linear map above is fitted on it.
 - Full source list and exclusions: `DATA_LICENCES.md`.
 
 ## Contact

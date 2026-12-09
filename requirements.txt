@@ -1,0 +1,13 @@
+# Versions of the G5 CPU reproduction run (Python 3.12.10, Windows 11), which matched every published number.
+# On Linux, install the CPU build of torch first:
+#   pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
+# The training run used torch 2.11.0+cu130 on a Kaggle Tesla T4 (eval/g2_results.json).
+torch==2.9.0
+torch_geometric==2.8.1
+rdkit==2026.9.3
+lightgbm==4.7.0
+scikit-learn==1.9.0
+scipy==1.18.0
+pandas==3.0.5
+numpy==2.4.6
+pyarrow==23.0.1

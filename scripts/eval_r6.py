@@ -37,7 +37,7 @@ PRIMARY = ["tg", "sp_total"]
 
 def unit_properties() -> pd.DataFrame:
     from lattice import polymer as P
-    ck = torch.load(ROOT / "weights" / "lattice_v1_2_encoder.pt", map_location="cpu")
+    ck = torch.load(ROOT / "weights" / "lattice_v1_2_encoder.pt", map_location="cpu", weights_only=True)
     model = LatticeEncoder(len(TARGETS)); model.load_state_dict(ck["state_dict"]); model.eval()
     mu, sd = np.asarray(ck["mu"], np.float32), np.asarray(ck["sd"], np.float32)
     df = pd.DataFrame({"unit": list(UNITS), "canonical": [P.canonical(s) for s in UNITS.values()]})

@@ -102,7 +102,10 @@
     },
     "mapped_mae_K": 70.60867017628736,
     "n_fit": 98,
-    "n_eval": 98
+    "n_eval": 98,
+    "mean_bias_K": 139.65785488206515,
+    "unmapped_mae_K": 142.06702466692244,
+    "fields_added_at_g5": "mean_bias_K and unmapped_mae_K recomputed on CPU from weights/lattice_v1_2_encoder.pt, no retraining (PREREGISTRATION.md change 12)"
   },
   "device": "cuda",
   "gpu": "Tesla T4",
@@ -514,5 +517,29 @@
     "graph_build_seconds": 92.36433792114258
   },
   "seconds": 1012.9,
-  "torch": "2.11.0+cu130"
+  "torch": "2.11.0+cu130",
+  "n_per_target": {
+    "test": {
+      "tg": 4743,
+      "density": 8184,
+      "bulk_modulus": 8184,
+      "thermal_conductivity": 7032,
+      "sp_total": 6139
+    },
+    "hard_subset": {
+      "tg": 1040,
+      "density": 1802,
+      "bulk_modulus": 1802,
+      "thermal_conductivity": 1560,
+      "sp_total": 1261
+    },
+    "calibration": {
+      "tg": 5395,
+      "density": 8783,
+      "bulk_modulus": 8782,
+      "thermal_conductivity": 7368,
+      "sp_total": 6521
+    },
+    "note": "Non-missing target values per split, counted at G5 from data/targets.csv.gz (change 12)"
+  }
 }
