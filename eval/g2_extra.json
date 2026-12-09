@@ -1,0 +1,7 @@
+{
+  "run": "Kaggle thetraveller/sozo-lattice-v1-2-g2 v1, Tesla T4, commit 44b2659, 1012.9 s",
+  "lightgbm_trees_after_early_stopping": {"tg": 57, "density": 4625, "bulk_modulus": 1214, "thermal_conductivity": 1125, "sp_total": 1874, "cap": 5000},
+  "gnn_epochs": {"run": 80, "cap": 80, "note": "best validation MAE at epoch 74, flat to 79; the cap, not patience, ended training"},
+  "sim2real_tg_unmapped": {"n": 196, "spearman_rho": 0.827, "mae_K": 142.1, "mean_bias_K": 139.7, "note": "MD Tg runs hot (cooling-rate bias); the mapped MAE (70.6 K) is in g2_results.json"},
+  "reproduced_locally": "CPU reload of weights/lattice_v1_2_encoder.pt gives the same Spearman rho on the same 196 polymers"
+}

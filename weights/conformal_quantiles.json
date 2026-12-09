@@ -1,0 +1,11 @@
+{
+  "alpha": 0.1,
+  "model": "gnn",
+  "quantiles": {
+    "tg": 216.8538042734374,
+    "density": 0.030061150863647468,
+    "bulk_modulus": 812888878.1705041,
+    "thermal_conductivity": 0.03490081624317168,
+    "sp_total": 0.9512241577148437
+  }
+}
