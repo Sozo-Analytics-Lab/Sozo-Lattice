@@ -1,0 +1,241 @@
+category,band,p_fixed,train_records
+Aircon/dehumidifier,0-2,0.4027,84
+Aircon/dehumidifier,3-5,0.4062,131
+Aircon/dehumidifier,6-10,0.4187,118
+Aircon/dehumidifier,11-20,0.423,40
+Aircon/dehumidifier,21+,0.455,12
+Aircon/dehumidifier,missing,0.4432,634
+Battery/charger/adapter,0-2,0.56,250
+Battery/charger/adapter,3-5,0.5636,393
+Battery/charger/adapter,6-10,0.5762,344
+Battery/charger/adapter,11-20,0.5805,192
+Battery/charger/adapter,21+,0.6118,112
+Battery/charger/adapter,missing,0.6004,2825
+Coffee maker,0-2,0.4675,807
+Coffee maker,3-5,0.4711,2559
+Coffee maker,6-10,0.4839,1883
+Coffee maker,11-20,0.4883,766
+Coffee maker,21+,0.5208,240
+Coffee maker,missing,0.5089,8796
+DSLR/video camera,0-2,0.3488,18
+DSLR/video camera,3-5,0.3521,32
+DSLR/video camera,6-10,0.364,35
+DSLR/video camera,11-20,0.368,87
+DSLR/video camera,21+,0.3988,71
+DSLR/video camera,missing,0.3874,453
+Decorative or safety lights,0-2,0.6094,396
+Decorative or safety lights,3-5,0.6129,506
+Decorative or safety lights,6-10,0.625,366
+Decorative or safety lights,11-20,0.6291,234
+Decorative or safety lights,21+,0.6589,263
+Decorative or safety lights,missing,0.6481,3814
+Desktop computer,0-2,0.5642,29
+Desktop computer,3-5,0.5678,54
+Desktop computer,6-10,0.5804,120
+Desktop computer,11-20,0.5846,69
+Desktop computer,21+,0.6158,16
+Desktop computer,missing,0.6045,845
+Digital compact camera,0-2,0.3467,37
+Digital compact camera,3-5,0.35,94
+Digital compact camera,6-10,0.3618,107
+Digital compact camera,11-20,0.3658,87
+Digital compact camera,21+,0.3965,36
+Digital compact camera,missing,0.3851,771
+Fan,0-2,0.5379,145
+Fan,3-5,0.5415,234
+Fan,6-10,0.5542,213
+Fan,11-20,0.5585,117
+Fan,21+,0.5903,82
+Fan,missing,0.5787,1461
+Flat screen,0-2,0.2972,72
+Flat screen,3-5,0.3002,341
+Flat screen,6-10,0.3112,539
+Flat screen,11-20,0.3149,264
+Flat screen,21+,0.3436,41
+Flat screen,missing,0.3329,1972
+Food processor,0-2,0.5053,588
+Food processor,3-5,0.5089,1104
+Food processor,6-10,0.5218,1056
+Food processor,11-20,0.5261,715
+Food processor,21+,0.5584,795
+Food processor,missing,0.5466,8129
+Games console,0-2,0.4106,51
+Games console,3-5,0.4141,103
+Games console,6-10,0.4267,97
+Games console,11-20,0.4309,57
+Games console,21+,0.4631,54
+Games console,missing,0.4512,567
+Hair & beauty item,0-2,0.4928,290
+Hair & beauty item,3-5,0.4964,493
+Hair & beauty item,6-10,0.5093,405
+Hair & beauty item,11-20,0.5136,228
+Hair & beauty item,21+,0.546,114
+Hair & beauty item,missing,0.5342,3033
+Hair dryer,0-2,0.6355,90
+Hair dryer,3-5,0.6389,233
+Hair dryer,6-10,0.6507,267
+Hair dryer,11-20,0.6546,145
+Hair dryer,21+,0.6835,83
+Hair dryer,missing,0.673,1783
+Handheld entertainment device,0-2,0.4396,76
+Handheld entertainment device,3-5,0.4431,121
+Handheld entertainment device,6-10,0.4559,130
+Handheld entertainment device,11-20,0.4602,166
+Handheld entertainment device,21+,0.4927,240
+Handheld entertainment device,missing,0.4808,1349
+Headphones,0-2,0.5364,349
+Headphones,3-5,0.54,375
+Headphones,6-10,0.5528,166
+Headphones,11-20,0.5571,71
+Headphones,21+,0.5889,31
+Headphones,missing,0.5773,1896
+Hi-Fi integrated,0-2,0.4448,54
+Hi-Fi integrated,3-5,0.4484,136
+Hi-Fi integrated,6-10,0.4612,307
+Hi-Fi integrated,11-20,0.4655,366
+Hi-Fi integrated,21+,0.498,530
+Hi-Fi integrated,missing,0.4861,2683
+Hi-Fi separates,0-2,0.4505,277
+Hi-Fi separates,3-5,0.454,712
+Hi-Fi separates,6-10,0.4669,1182
+Hi-Fi separates,11-20,0.4712,1374
+Hi-Fi separates,21+,0.5037,1891
+Hi-Fi separates,missing,0.4918,9181
+Iron,0-2,0.4376,270
+Iron,3-5,0.4411,747
+Iron,6-10,0.4539,676
+Iron,11-20,0.4582,295
+Iron,21+,0.4907,152
+Iron,missing,0.4787,3481
+Kettle,0-2,0.4145,367
+Kettle,3-5,0.418,685
+Kettle,6-10,0.4306,486
+Kettle,11-20,0.4349,205
+Kettle,21+,0.4671,81
+Kettle,missing,0.4552,3573
+Lamp,0-2,0.6841,505
+Lamp,3-5,0.6872,929
+Lamp,6-10,0.6981,1154
+Lamp,11-20,0.7018,1003
+Lamp,21+,0.7283,1423
+Lamp,missing,0.7188,12200
+Laptop,0-2,0.5358,370
+Laptop,3-5,0.5394,1191
+Laptop,6-10,0.5522,1512
+Laptop,11-20,0.5565,636
+Laptop,21+,0.5884,40
+Laptop,missing,0.5767,7731
+Large home electrical,0-2,0.4932,352
+Large home electrical,3-5,0.4968,730
+Large home electrical,6-10,0.5097,875
+Large home electrical,11-20,0.514,558
+Large home electrical,21+,0.5464,253
+Large home electrical,missing,0.5346,4853
+Misc,0-2,0.5499,56
+Misc,3-5,0.5535,85
+Misc,6-10,0.5662,79
+Misc,11-20,0.5705,53
+Misc,21+,0.602,58
+Misc,missing,0.5905,600
+Mobile,0-2,0.5376,420
+Mobile,3-5,0.5412,583
+Mobile,6-10,0.554,256
+Mobile,11-20,0.5583,68
+Mobile,21+,0.5901,27
+Mobile,missing,0.5785,3324
+Musical instrument,0-2,0.5818,36
+Musical instrument,3-5,0.5854,48
+Musical instrument,6-10,0.5978,53
+Musical instrument,11-20,0.602,63
+Musical instrument,21+,0.6327,108
+Musical instrument,missing,0.6216,563
+PC accessory,0-2,0.4784,109
+PC accessory,3-5,0.482,151
+PC accessory,6-10,0.4949,136
+PC accessory,11-20,0.4993,63
+PC accessory,21+,0.5318,26
+PC accessory,missing,0.5199,1079
+Paper shredder,0-2,0.5973,110
+Paper shredder,3-5,0.6007,169
+Paper shredder,6-10,0.6131,128
+Paper shredder,11-20,0.6172,70
+Paper shredder,21+,0.6474,25
+Paper shredder,missing,0.6364,912
+Portable radio,0-2,0.5166,278
+Portable radio,3-5,0.5202,660
+Portable radio,6-10,0.5331,946
+Portable radio,11-20,0.5374,926
+Portable radio,21+,0.5696,1087
+Portable radio,missing,0.5578,7308
+Power tool,0-2,0.5251,786
+Power tool,3-5,0.5286,1740
+Power tool,6-10,0.5415,1632
+Power tool,11-20,0.5458,1089
+Power tool,21+,0.5778,659
+Power tool,missing,0.5661,10750
+Printer/scanner,0-2,0.3767,194
+Printer/scanner,3-5,0.3801,599
+Printer/scanner,6-10,0.3924,579
+Printer/scanner,11-20,0.3965,285
+Printer/scanner,21+,0.428,41
+Printer/scanner,missing,0.4164,3050
+Projector,0-2,0.5006,13
+Projector,3-5,0.5042,33
+Projector,6-10,0.5171,67
+Projector,11-20,0.5214,43
+Projector,21+,0.5538,188
+Projector,missing,0.5419,642
+Sewing machine,0-2,0.6852,94
+Sewing machine,3-5,0.6883,286
+Sewing machine,6-10,0.6993,466
+Sewing machine,11-20,0.7029,647
+Sewing machine,21+,0.7294,1527
+Sewing machine,missing,0.7199,6225
+Small home electrical,0-2,0.5253,755
+Small home electrical,3-5,0.5289,1011
+Small home electrical,6-10,0.5417,920
+Small home electrical,11-20,0.5461,530
+Small home electrical,21+,0.5781,448
+Small home electrical,missing,0.5664,10168
+Small kitchen item,0-2,0.4822,810
+Small kitchen item,3-5,0.4858,1283
+Small kitchen item,6-10,0.4987,1082
+Small kitchen item,11-20,0.5031,622
+Small kitchen item,21+,0.5356,446
+Small kitchen item,missing,0.5237,7138
+TV and gaming-related accessories,0-2,0.4454,102
+TV and gaming-related accessories,3-5,0.449,236
+TV and gaming-related accessories,6-10,0.4618,409
+TV and gaming-related accessories,11-20,0.4661,427
+TV and gaming-related accessories,21+,0.4986,237
+TV and gaming-related accessories,missing,0.4867,3055
+Tablet,0-2,0.4095,175
+Tablet,3-5,0.413,410
+Tablet,6-10,0.4256,347
+Tablet,11-20,0.4298,107
+Tablet,21+,0.462,19
+Tablet,missing,0.4501,2147
+Toaster,0-2,0.4763,329
+Toaster,3-5,0.4799,668
+Toaster,6-10,0.4928,552
+Toaster,11-20,0.4971,329
+Toaster,21+,0.5296,207
+Toaster,missing,0.5177,4129
+Toy,0-2,0.5814,489
+Toy,3-5,0.585,449
+Toy,6-10,0.5974,246
+Toy,11-20,0.6016,200
+Toy,21+,0.6323,365
+Toy,missing,0.6212,3358
+Vacuum,0-2,0.5541,1052
+Vacuum,3-5,0.5576,2556
+Vacuum,6-10,0.5703,2270
+Vacuum,11-20,0.5746,1191
+Vacuum,21+,0.6061,472
+Vacuum,missing,0.5946,12725
+Watch/clock,0-2,0.5839,231
+Watch/clock,3-5,0.5874,394
+Watch/clock,6-10,0.5999,415
+Watch/clock,11-20,0.6041,430
+Watch/clock,21+,0.6347,1072
+Watch/clock,missing,0.6236,6055

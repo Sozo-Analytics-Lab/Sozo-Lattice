@@ -1,0 +1,159 @@
+{
+  "claims": {
+    "R3.1_spearman_ge_0.6": true,
+    "R3.2_mae_below_train_mean": true,
+    "R3_met": true
+  },
+  "scores": {
+    "gnn": {
+      "n": 10,
+      "spearman_rho": 0.6848484848484848,
+      "mae": 2.934298820495606,
+      "in_literature_range": 2
+    },
+    "lgbm": {
+      "n": 10,
+      "spearman_rho": 0.8181818181818182,
+      "mae": 3.047230827706213,
+      "in_literature_range": 2
+    },
+    "train_mean": {
+      "n": 10,
+      "spearman_rho": null,
+      "mae": 3.1683731237446016,
+      "in_literature_range": 2
+    },
+    "polyomics_md": {
+      "n": 0,
+      "spearman_rho": null,
+      "mae": null,
+      "in_literature_range": 0
+    }
+  },
+  "train_mean_sp_total": 17.079067190638497,
+  "per_polymer": [
+    {
+      "name": "PE",
+      "crystallinity": "semicrystalline",
+      "delta_mpa05": 16.2,
+      "range_low": 15.8,
+      "range_high": 18.0,
+      "delta_gnn": 17.299999237060547,
+      "delta_lgbm": 16.42,
+      "delta_md": null
+    },
+    {
+      "name": "PP",
+      "crystallinity": "semicrystalline",
+      "delta_mpa05": 16.6,
+      "range_low": 16.2,
+      "range_high": 19.2,
+      "delta_gnn": 14.418000221252441,
+      "delta_lgbm": 14.061,
+      "delta_md": null
+    },
+    {
+      "name": "PTFE",
+      "crystallinity": "semicrystalline",
+      "delta_mpa05": 12.7,
+      "range_low": 12.7,
+      "range_high": 16.7,
+      "delta_gnn": 14.336000442504883,
+      "delta_lgbm": 13.893,
+      "delta_md": null
+    },
+    {
+      "name": "PS",
+      "crystallinity": "amorphous",
+      "delta_mpa05": 18.5,
+      "range_low": 17.4,
+      "range_high": 22.5,
+      "delta_gnn": 13.081000328063965,
+      "delta_lgbm": 14.055,
+      "delta_md": null
+    },
+    {
+      "name": "PVC",
+      "crystallinity": "amorphous",
+      "delta_mpa05": 19.5,
+      "range_low": 19.2,
+      "range_high": 22.5,
+      "delta_gnn": 16.048999786376953,
+      "delta_lgbm": 15.017,
+      "delta_md": null
+    },
+    {
+      "name": "PMMA",
+      "crystallinity": "amorphous",
+      "delta_mpa05": 19.0,
+      "range_low": 18.3,
+      "range_high": 26.3,
+      "delta_gnn": 13.609000205993652,
+      "delta_lgbm": 13.956,
+      "delta_md": null
+    },
+    {
+      "name": "PC",
+      "crystallinity": "amorphous",
+      "delta_mpa05": 19.6,
+      "range_low": 19.2,
+      "range_high": 22.2,
+      "delta_gnn": 17.06999969482422,
+      "delta_lgbm": 16.732,
+      "delta_md": null
+    },
+    {
+      "name": "PET",
+      "crystallinity": "semicrystalline",
+      "delta_mpa05": 20.5,
+      "range_low": 20.0,
+      "range_high": 23.5,
+      "delta_gnn": 19.91900062561035,
+      "delta_lgbm": 19.891,
+      "delta_md": null
+    },
+    {
+      "name": "PA6",
+      "crystallinity": "semicrystalline",
+      "delta_mpa05": 26.6,
+      "range_low": 23.2,
+      "range_high": 27.9,
+      "delta_gnn": 21.96500015258789,
+      "delta_lgbm": 21.934,
+      "delta_md": null
+    },
+    {
+      "name": "POM",
+      "crystallinity": "semicrystalline",
+      "delta_mpa05": 21.8,
+      "range_low": 21.6,
+      "range_high": 22.7,
+      "delta_gnn": 19.381000518798828,
+      "delta_lgbm": 17.395,
+      "delta_md": null
+    }
+  ],
+  "demo_weld_rule": {
+    "rule": "|delta_pred - delta_solvent| <= 2.0 and not semicrystalline",
+    "suggested_solvents": {
+      "PE": [],
+      "PP": [],
+      "PTFE": [],
+      "PS": [],
+      "PVC": [],
+      "PMMA": [],
+      "PC": [
+        "chloroform",
+        "toluene"
+      ],
+      "PET": [],
+      "PA6": [],
+      "POM": []
+    }
+  },
+  "notes": {
+    "polyomics_md": "PolyOmics holds PE, PP, PTFE, PS, PVC, PMMA, PC, PET and POM as single units (39 rows), but none of those rows carries sp_total or tg (density only), so there is no simulation value for R3. Checked by matching every PolyOmics smiles_1 by canonical form and oligomer.",
+    "significance": "n = 10: Spearman 0.685 has a one-sided permutation p of about 0.018.",
+    "reading": "Criteria met narrowly. Both models underpredict 8 of 10 plastics (PS and PMMA by about 5.4 MPa^0.5), so predicted sp_total is rank-informative and not on the experimental Hildebrand scale. The registered weld rule suggests no solvent for PS, PVC or PMMA, so the demo must not present it as guidance."
+  }
+}

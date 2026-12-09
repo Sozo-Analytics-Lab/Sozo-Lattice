@@ -1,0 +1,27 @@
+{
+  "report": {
+    "rows_total": 416282,
+    "rows_known_status": 403558,
+    "rows_train": 251049,
+    "rows_test": 97878,
+    "train_fix_rate": 0.5534218419511728,
+    "test_fix_rate": 0.5732544596334211,
+    "age_missing_share_test": 0.6597805431251149
+  },
+  "R4_primary": {
+    "brier_base_rate": 0.23837078849120064,
+    "brier_metadata": 0.23820173437011405,
+    "improvement": 0.00016905412108658702,
+    "improvement_ci95": [
+      7.489345445408565e-05,
+      0.0002596173238406024
+    ],
+    "claim_met": true
+  },
+  "R4_secondary": {
+    "brier_metadata_plus_text": 0.16111266852155123,
+    "note": "Outcome-word list is English; non-English notes can still carry outcome words. Not a claim."
+  },
+  "prior_rows": 240,
+  "source": "Open Repair Alliance ORDS v0.3, aggregate 202607 eee, CC BY-SA 4.0"
+}

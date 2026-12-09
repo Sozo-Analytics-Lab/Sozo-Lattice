@@ -101,3 +101,7 @@ Change made at Gate G2 (9 December 2026), before any full training run and befor
 
    `sp_total` needs no rule. Tg values inside their window are kept, however high. The rules are physical and were set from the target distributions, not from any model's error. Counts by split are in `eval/targets_report.json`.
 
+Note at Gate G3 (9 December 2026):
+
+7. **R4 rerun.** The first R4 run stopped with a TypeError in the text-cleaning step of the secondary model. That happened after the primary model was fitted and before any number was printed or saved. The fix changed only that step, and the deterministic script (seed 20261208) was run once more.
+
