@@ -1,0 +1,11 @@
+family,codes,recycling_number,psmiles,crystallinity,low_surface_energy,notes
+PET,PET|PETE,1,*OCCOC(=O)c1ccc(cc1)C(*)=O,semicrystalline,no,
+PE,PE|HDPE|LDPE|PE-HD|PE-LD|LLDPE,2|4,*CC*,semicrystalline,yes,polyolefin: adhesives need surface treatment
+PVC,PVC|PVC-U|PVC-P,3,*CC(*)Cl,amorphous,no,
+PP,PP|PP-GF|PP-T|PP-H,5,*CC(*)C,semicrystalline,yes,polyolefin: adhesives need surface treatment
+PS,PS|HIPS|PS-HI,6,*CC(*)c1ccccc1,amorphous,no,
+ABS,ABS,7,,amorphous,no,terpolymer: no single repeat unit; Lattice v1.2 does not predict it
+PC,PC,7,*Oc1ccc(cc1)C(C)(C)c1ccc(cc1)OC(*)=O,amorphous,no,
+PA,PA|PA6|PA66|PA-GF,7,*NCCCCCC(*)=O,semicrystalline,no,PA6 repeat unit used for PA family
+POM,POM,7,*CO*,semicrystalline,yes,acetal: adhesives need surface treatment
+PMMA,PMMA,7,*CC(*)(C)C(=O)OC,amorphous,no,

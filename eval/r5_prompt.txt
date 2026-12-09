@@ -1,0 +1,3 @@
+This photo shows part of a plastic item. Look for the resin identification marking moulded into the plastic: letters between angle brackets such as >PP< or >PA66-GF30<, or a recycling triangle with a number and letters such as 2 HDPE.
+Transcribe exactly what the marking says, including brackets, dashes and numbers. If there is no marking, or you cannot read it, say so.
+Reply with JSON only.

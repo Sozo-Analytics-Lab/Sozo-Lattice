@@ -105,3 +105,11 @@ Note at Gate G3 (9 December 2026):
 
 7. **R4 rerun.** The first R4 run stopped with a TypeError in the text-cleaning step of the secondary model. That happened after the primary model was fitted and before any number was printed or saved. The fix changed only that step, and the deterministic script (seed 20261208) was run once more.
 
+Change made at Gate G4 (9 December 2026), before any R5 photo was collected:
+
+8. **R5 collection and inference fixed.**
+   - Photos are collected in Sozo Field (sozo-field.web.app), campaign `r5-resin-markings`, which only the field team can submit to. No AI runs on it, labels cannot be edited after submission, and location data is stripped.
+   - The Science Lead's labels are exported (`labels.csv`) and committed before inference.
+   - Inference uses `gemini-3.8-flash` at temperature 0 with the JSON schema in `scripts/eval_r5.py` and the prompt in `eval/r5_prompt.txt`, both committed here.
+   - The transcribed marking maps to a family through `lattice/sozograph_bridge.family_for_marking` over `data/resin_codes.csv`. ABS has no single repeat unit, so it maps to a family but not to a Lattice prediction.
+

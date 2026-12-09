@@ -9,9 +9,9 @@ Sozo Lattice v1.2 trains, evaluates and publishes only on sources whose terms al
 | [PolyOmics](https://huggingface.co/datasets/yhayashi1986/PolyOmics), RadonPy Consortium, DOI 10.57967/hf/7475 | `all_data.parquet`: MD-simulated properties of 100k+ polymers. Separate `chi_parameter/*.csv` files hold polymer-solvent χ for 93,331 polymers; the card states these were estimated by machine-learning models, so we treat them as an upstream ML surrogate | CC BY 4.0 | Training targets for the material encoder (MD properties). χ is used for reported comparisons only | Encoder weights and split manifest, with full attribution in `NOTICE.md` |
 | [Curated Glass Transition Temperature for Polymers](https://zenodo.org/records/15210035), LAMALAB / PolyMetriX, DOI 10.5281/zenodo.15210035 | Experimental Tg with source and reliability | CC BY 4.0 | Evaluation only: does simulated physics transfer to measured Tg | Metrics only; the data is never redistributed |
 | [Open Repair Alliance data](https://github.com/openrepair/data), ORDS v0.3 | Community repair records: product category, age, fault text, repair status | CC BY-SA 4.0 | Repair-outcome prior | The prior table and its model, under CC BY-SA 4.0 (share-alike) |
-| Surface energy of common polymers | Critical surface tension values compiled from primary literature, one citation per row | Values are facts; our table is CC0 | Adhesive viability rule | `data/surface_energy.csv` |
+| Bonding class of common polymers | Whether a plastic is semicrystalline or low surface energy (PE, PP, POM, PTFE), a long-established fact in adhesive practice | Facts; our table is CC0 | Repair-method physics prior in `lattice/sozograph_bridge.py` | `data/resin_codes.csv` |
 | Resin identification codes | ISO 1043-1 abbreviations mapped to repeat units | Abbreviations are facts; our table is CC0 | Photo or code to polymer | `data/resin_codes.csv` |
-| Harare marking photos | Photos of moulded resin markings, taken by the Sozo team | Owned by Sozo Analytics Lab | Evaluation of photo-to-polymer | Photos and labels, CC BY 4.0 |
+| Harare marking photos | Photos of moulded resin markings, taken by the Sozo field team in Sozo Field under a CC BY 4.0 contribution consent | Owned by Sozo Analytics Lab | Evaluation of photo-to-polymer | Photos and labels, CC BY 4.0 |
 
 ## Excluded
 
