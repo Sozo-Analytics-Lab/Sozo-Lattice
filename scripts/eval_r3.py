@@ -2,6 +2,7 @@
 
 Usage: python scripts/eval_r3.py <all_data.parquet> <lgbm_sp_total.txt>
 Writes eval/r3_results.json. Run once; every number is reported whatever it shows.
+`compute()` returns the same result without writing anything; scripts/evaluate.py uses it.
 """
 from __future__ import annotations
 
@@ -24,7 +25,8 @@ SOLVENTS = {"acetone": 20.0, "chloroform": 19.0, "THF": 19.4, "toluene": 18.2}  
 WELD_WINDOW = 2.0
 
 
-def main(parquet: str, lgbm_path: str) -> None:
+def compute(parquet: str | None, lgbm_path: str | None, device: str = "cpu") -> dict:
+    """R3 result dict. Without `lgbm_path` the LightGBM row is empty; without `parquet` the MD row is."""
     held = pd.read_csv(ROOT / "data" / "heldout.csv")
     lit = pd.read_csv(ROOT / "data" / "solubility_literature.csv")
     ev = held.merge(lit, on="name")
@@ -36,11 +38,15 @@ def main(parquet: str, lgbm_path: str) -> None:
     model.load_state_dict(ck["state_dict"]); model.eval()
     mu, sd = np.asarray(ck["mu"], np.float32), np.asarray(ck["sd"], np.float32)
     j = TARGETS.index("sp_total")
-    ev["delta_gnn"] = gnn_predict(model, ev, mu, sd, torch.device("cpu"))[:, j]
+    model.to(device)
+    ev["delta_gnn"] = gnn_predict(model, ev, mu, sd, torch.device(device))[:, j]
 
-    import lightgbm as lgb
-    booster = lgb.Booster(model_file=lgbm_path)
-    ev["delta_lgbm"] = booster.predict(fingerprints(ev["oligomer"]))
+    if lgbm_path:
+        import lightgbm as lgb
+        booster = lgb.Booster(model_file=lgbm_path)
+        ev["delta_lgbm"] = booster.predict(fingerprints(ev["oligomer"]))
+    else:
+        ev["delta_lgbm"] = np.nan
 
     manifest = pd.read_csv(ROOT / "data" / "split_manifest.csv.gz")
     targets = pd.read_csv(ROOT / "data" / "targets.csv.gz", index_col=0)
@@ -48,9 +54,10 @@ def main(parquet: str, lgbm_path: str) -> None:
     ev["delta_mean"] = train_mean
 
     # PolyOmics' own MD sp_total for these units, where the database holds them (simulation ceiling).
-    raw = pd.read_parquet(parquet, columns=["smiles_1", "smiles_2", "smiles_list", "sp_total"])
-    raw = raw[raw["smiles_2"].isna() & raw["sp_total"].notna()]
     olig_md = {}
+    raw = (pd.read_parquet(parquet, columns=["smiles_1", "smiles_2", "smiles_list", "sp_total"]) if parquet
+           else pd.DataFrame({"smiles_1": [], "smiles_2": [], "sp_total": []}))
+    raw = raw[raw["smiles_2"].isna() & raw["sp_total"].notna()]
     for s, v in zip(raw["smiles_1"].astype(str), raw["sp_total"]):
         try:
             o = P.oligomer(s)
@@ -67,7 +74,7 @@ def main(parquet: str, lgbm_path: str) -> None:
         ok = ~np.isnan(p)
         rho = spearmanr(p[ok], lit_d[ok]).correlation if ok.sum() > 2 and np.ptp(p[ok]) > 0 else float("nan")
         return {"n": int(ok.sum()), "spearman_rho": None if np.isnan(rho) else float(rho),
-                "mae": float(np.mean(np.abs(p[ok] - lit_d[ok]))),
+                "mae": float(np.mean(np.abs(p[ok] - lit_d[ok]))) if ok.any() else None,
                 "in_literature_range": int(((p >= ev["range_low"]) & (p <= ev["range_high"]))[ok].sum())}
 
     res = {name: score(col) for name, col in (("gnn", "delta_gnn"), ("lgbm", "delta_lgbm"),
@@ -84,6 +91,11 @@ def main(parquet: str, lgbm_path: str) -> None:
                               "delta_lgbm", "delta_md"]].round(3).to_dict(orient="records"),
            "demo_weld_rule": {"rule": f"|delta_pred - delta_solvent| <= {WELD_WINDOW} and not semicrystalline",
                               "suggested_solvents": weld}}
+    return out
+
+
+def main(parquet: str, lgbm_path: str) -> None:
+    out = compute(parquet, lgbm_path)
     (ROOT / "eval" / "r3_results.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 

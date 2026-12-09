@@ -3,6 +3,7 @@
 Usage: python scripts/eval_r4.py <OpenRepairData_v0.3_aggregate_eee.csv>
 Writes eval/r4_results.json and ords_prior/fix_rate_prior.csv (CC BY-SA 4.0).
 The text model's vocabulary and weights are not written anywhere.
+`compute()` returns the result and the prior table without writing anything; scripts/evaluate.py uses it.
 """
 from __future__ import annotations
 
@@ -36,7 +37,8 @@ def brier(y, p):
     return float(np.mean((p - y) ** 2))
 
 
-def main(path: str) -> None:
+def compute(path: str, text_model: bool = True) -> tuple[dict, pd.DataFrame]:
+    """R4 result dict and the fix-rate prior table. `text_model=False` skips the secondary model."""
     d = pd.read_csv(path, low_memory=False, encoding="utf-8", encoding_errors="replace")
     report = {"rows_total": len(d)}
     d = d[d["repair_status"].isin(["Fixed", "Repairable", "End of life"])].copy()
@@ -73,6 +75,23 @@ def main(path: str) -> None:
                "improvement_ci95": [float(lo), float(hi)], "claim_met": bool(lo > 0)}
 
     # Secondary (reported, not claimed): + TF-IDF of problem text with outcome words removed.
+    secondary = None
+    if text_model:
+        secondary = _text_model(tr, te, xtr, xte, y)
+
+    # Published prior: fitted fix probability by category and age band (CC BY-SA 4.0).
+    grid = pd.MultiIndex.from_product([sorted(tr["category"].unique()), [b[2] for b in BANDS] + ["missing"]],
+                                      names=["category", "band"]).to_frame(index=False)
+    grid["p_fixed"] = meta.predict_proba(enc.transform(grid[["category", "band"]]))[:, 1].round(4)
+    counts = tr.groupby(["category", "band"]).size().rename("train_records").reset_index()
+    grid = grid.merge(counts, on=["category", "band"], how="left").fillna({"train_records": 0})
+
+    out = {"report": report, "R4_primary": primary, "R4_secondary": secondary,
+           "prior_rows": len(grid), "source": "Open Repair Alliance ORDS v0.3, aggregate 202607 eee, CC BY-SA 4.0"}
+    return out, grid
+
+
+def _text_model(tr, te, xtr, xte, y) -> dict:
     words = [w.strip() for w in (ROOT / "eval" / "ords_outcome_words.txt").read_text().splitlines()
              if w.strip() and not w.startswith("#")]
     pattern = re.compile(r"\b(" + "|".join(map(re.escape, words)) + r")\b", re.IGNORECASE)
@@ -81,19 +100,13 @@ def main(path: str) -> None:
     ttr = tf.fit_transform(clean(tr["problem"])); tte = tf.transform(clean(te["problem"]))
     text = LogisticRegression(max_iter=3000, C=1.0, random_state=SEED).fit(sparse.hstack([xtr, ttr]).tocsr(), tr["y"])
     p_text = text.predict_proba(sparse.hstack([xte, tte]).tocsr())[:, 1]
-    secondary = {"brier_metadata_plus_text": brier(y, p_text),
-                 "note": "Outcome-word list is English; non-English notes can still carry outcome words. Not a claim."}
+    return {"brier_metadata_plus_text": brier(y, p_text),
+            "note": "Outcome-word list is English; non-English notes can still carry outcome words. Not a claim."}
 
-    # Published prior: fitted fix probability by category and age band (CC BY-SA 4.0).
-    grid = pd.MultiIndex.from_product([sorted(tr["category"].unique()), [b[2] for b in BANDS] + ["missing"]],
-                                      names=["category", "band"]).to_frame(index=False)
-    grid["p_fixed"] = meta.predict_proba(enc.transform(grid[["category", "band"]]))[:, 1].round(4)
-    counts = tr.groupby(["category", "band"]).size().rename("train_records").reset_index()
-    grid = grid.merge(counts, on=["category", "band"], how="left").fillna({"train_records": 0})
+
+def main(path: str) -> None:
+    out, grid = compute(path)
     grid.to_csv(ROOT / "ords_prior" / "fix_rate_prior.csv", index=False)
-
-    out = {"report": report, "R4_primary": primary, "R4_secondary": secondary,
-           "prior_rows": len(grid), "source": "Open Repair Alliance ORDS v0.3, aggregate 202607 eee, CC BY-SA 4.0"}
     (ROOT / "eval" / "r4_results.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))
 
