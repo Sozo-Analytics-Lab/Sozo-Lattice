@@ -10,7 +10,9 @@ Fixed before any photo was collected (committed with this file):
   model  gemini-3.8-flash, temperature 0, JSON schema below
   prompt eval/r5_prompt.txt
   mapping lattice/sozograph_bridge.family_for_marking over data/resin_codes.csv
-Claim: the exact resin family on at least 85% of photos the labeller flagged legible.
+Answer key (change 10): the Science Lead's locked verification (lead_resin_family, lead_legible). Helpers'
+own labels are kept for comparison only. Unverified photos are excluded and counted.
+Claim: the exact resin family on at least 85% of photos the Science Lead flagged legible.
 """
 from __future__ import annotations
 
@@ -54,6 +56,8 @@ def main(path: str) -> None:
     prompt = (ROOT / "eval" / "r5_prompt.txt").read_text(encoding="utf-8")
     resins = load_resins()
     z, rows, labels_sha = read_export(path)
+    unverified = [r for r in rows if not r.get("lead_resin_family")]
+    rows = [r for r in rows if r.get("lead_resin_family")]
     preds, errors = [], 0
     for r in rows:
         photo = z.read(f"photos/{r['photo_file']}")
@@ -74,8 +78,9 @@ def main(path: str) -> None:
                 time.sleep(4 * (attempt + 1))
         text = out.get("marking_text", "") if out.get("marking_found") else ""
         fam = family_for_marking(text, resins) or "None"
-        preds.append({"submission_id": r["submission_id"], "photo_file": r["photo_file"], "label_family": r["resin_family"],
-                      "label_legible": r["legible"], "review_status": r["status"],
+        preds.append({"submission_id": r["submission_id"], "photo_file": r["photo_file"],
+                      "label_family": r["lead_resin_family"], "label_legible": r["lead_legible"],
+                      "helper_family": r.get("resin_family", ""), "review_status": r["status"],
                       "model_marking_text": out.get("marking_text", ""),
                       "model_found": out.get("marking_found"), "predicted_family": fam})
 
@@ -85,7 +90,8 @@ def main(path: str) -> None:
     acc = len(correct) / len(legible) if legible else 0.0
     result = {
         "model": MODEL, "labels_sha256": labels_sha, "photos": len(preds), "legible_by_label": len(legible),
-        "api_errors": errors, "review_status_counts": Counter(p["review_status"] for p in preds).most_common(),
+        "api_errors": errors, "unverified_excluded": len(unverified),
+        "helper_agreement_with_lead": round(sum(p["helper_family"] == p["label_family"] for p in preds) / len(preds), 4) if preds else None, "review_status_counts": Counter(p["review_status"] for p in preds).most_common(),
         "share_not_legible": round(1 - len(legible) / len(preds), 4) if preds else None,
         "accuracy_on_legible": round(acc, 4), "claim_met": acc >= 0.85,
         "majority_baseline": {"family": majority[0], "accuracy": round(majority[1] / len(legible), 4) if legible else None},

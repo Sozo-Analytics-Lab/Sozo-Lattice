@@ -153,3 +153,15 @@ Change made on 9 December 2026, before any R6 feature was computed and before an
        - the structural-fault subset: records whose problem text contains any word in `eval/structural_fault_words.txt` (English, German and Dutch words for cracks, casings, hinges, handles, lids, clips and plastic).
      - **Limit:** with 11 categories, R6 can show a direction, not establish a law.
 
+Changes made on 9 December 2026, before any R5 photo was collected and before any R6 run:
+
+10. **R5 answer key moves to verification.** Helpers sign in to Sozo Field with their Google accounts and submit photos to `r5-resin-markings` directly, with their own labels; "Not sure" is allowed. The Science Lead, the only enrolled verifier, records her own reading of every photo (marking, resin family, legible). That reading is locked once saved, and it is exported as `lead_*` columns. `scripts/eval_r5.py` uses those columns as the answer key, excludes and counts unverified photos, and reports how often helpers agreed with her. No AI runs on the campaign.
+
+11. **R6 paused after the pre-run audit; it has not run.** The independent audit found four problems:
+    - The citation is wrong: the Boudewijn rows come from Table 7, not Table 6.
+    - Two mappings cannot be defended: "Small home electrical" is a residual ORDS bucket, and "Flat screen" pools CRT-era rows.
+    - Product complexity confounds the claim, because the PP-rich categories are simple appliances.
+    - A naive category bootstrap over 11 correlated folds is anti-conservative.
+
+    R6 will not run as registered in change 9. A redesign will be registered as a new change before any run. Its candidate is a within-category contrast: structural against non-structural faults, with category fixed effects.
+
