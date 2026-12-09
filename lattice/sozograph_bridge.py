@@ -71,13 +71,18 @@ def family_for_marking(text: str, resins: dict[str, dict] | None = None) -> str 
     triangle 7 alone are "Other", as in the labelling brief. A bare number counts only when the marking is a
     recycling number and nothing else, so stray digits such as "CAV 2" never become a family."""
     resins = resins or load_resins()
-    raw = (text or "").upper().replace(">", " ").replace("<", " ")
+    raw = (text or "").upper()
+    for ch in "<>()[]{}.,;:#'\"!?*":
+        raw = raw.replace(ch, " ")
     if not raw.strip() or "NONE" in raw.split():
         return None
     families: list[str] = []
     others, numbers, words = 0, [], []
     for chunk in raw.replace("+", " ").replace("/", " ").split():
         parts = chunk.split("-")
+        if chunk.replace("-", "") in OTHER_CODES and not _family_of_code(chunk, resins):
+            others += 1                          # PET-G is PETG, a copolyester outside the table
+            continue
         head = _family_of_code(chunk, resins) or _family_of_code(parts[0], resins)
         if head:
             families.append(head)

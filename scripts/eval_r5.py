@@ -57,6 +57,8 @@ def main(path: str) -> None:
     preds, errors = [], 0
     for r in rows:
         photo = z.read(f"photos/{r['photo_file']}")
+        if r.get("sha256_stored") and hashlib.sha256(photo).hexdigest() != r["sha256_stored"]:
+            raise SystemExit(f"Photo {r['photo_file']} does not match its recorded hash. Stopping.")
         for attempt in range(3):
             try:
                 resp = client.models.generate_content(

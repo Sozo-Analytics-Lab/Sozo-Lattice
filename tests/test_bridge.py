@@ -14,12 +14,12 @@ class MarkingTests(unittest.TestCase):
         cases = {">PP<": "PP", ">PP-GF30<": "PP", "triangle 2 HDPE": "PE", ">PE-LD<": "PE", ">PE-HD<": "PE",
                  "PETE 1": "PET", "PET 1": "PET", ">ABS<": "ABS", ">PA66-GF30<": "PA", ">PA6-GF30<": "PA",
                  "5": "PP", "05": "PP", "05 PP": "PP", ">PC<": "PC", "HIPS": "PS", "PS 6": "PS", "LDPE 4": "PE",
-                 ">PMMA<": "PMMA", ">POM<": "POM", ">PVC-U<": "PVC"}
+                 ">PMMA<": "PMMA", ">POM<": "POM", ">PVC-U<": "PVC", "(PP)": "PP", "#5": "PP"}
         for text, fam in cases.items():
             self.assertEqual(B.family_for_marking(text), fam, text)
 
     def test_blends_and_outside_polymers_are_other(self):
-        for text in (">PC/ABS<", ">PC-ABS<", ">ABS+PC<", ">PP+EPDM<", ">PP-EPDM<", "7 OTHER", "7", ">TPE<", ">PBT-GF30<"):
+        for text in (">PC/ABS<", ">PC-ABS<", ">ABS+PC<", ">PP+EPDM<", ">PP-EPDM<", "7 OTHER", "7", ">TPE<", ">PBT-GF30<", "PET-G", "(PC/ABS)"):
             self.assertEqual(B.family_for_marking(text), "Other", text)
 
     def test_nothing_readable_is_none(self):
