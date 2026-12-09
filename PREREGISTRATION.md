@@ -108,8 +108,8 @@ Note at Gate G3 (9 December 2026):
 Change made at Gate G4 (9 December 2026), before any R5 photo was collected:
 
 8. **R5 collection and inference fixed.**
-   - Photos are collected in Sozo Field (sozo-field.web.app), campaign `r5-resin-markings`, which only the field team can submit to. No AI runs on it, labels cannot be edited after submission, and location data is stripped.
-   - The Science Lead's labels are exported (`labels.csv`) and committed before inference.
+   - Photos are collected in Sozo Field (sozo-field.web.app), campaign `r5-resin-markings`. Only the Science Lead is enrolled in it. No AI runs on it, labels cannot be edited after submission, and location data is stripped. A pending submission can be withdrawn and resubmitted to correct a labelling mistake before export.
+   - The Science Lead's labels are exported (`labels.csv`) and committed as `data/r5/labels.csv` before inference. `scripts/eval_r5.py` stops unless the export matches that file byte for byte, and it scores every committed row whatever its review status. It also reports API errors.
    - Inference uses `gemini-3.8-flash` at temperature 0 with the JSON schema in `scripts/eval_r5.py` and the prompt in `eval/r5_prompt.txt`, both committed here.
-   - The transcribed marking maps to a family through `lattice/sozograph_bridge.family_for_marking` over `data/resin_codes.csv`. ABS has no single repeat unit, so it maps to a family but not to a Lattice prediction.
+   - The transcribed marking maps to a family through `lattice/sozograph_bridge.family_for_marking` over `data/resin_codes.csv`. Blends, polymers outside the table and a lone triangle 7 map to "Other", as in the labelling brief. An empty or unreadable marking maps to "None". ABS has no single repeat unit, so it maps to a family but not to a Lattice prediction.
 

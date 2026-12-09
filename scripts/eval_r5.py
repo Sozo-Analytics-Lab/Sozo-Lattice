@@ -2,6 +2,8 @@
 
 Usage: GEMINI_API_KEY=... python scripts/eval_r5.py <r5-resin-markings.zip>
 Input is the Sozo Field export: photos/ plus labels.csv written by the Science Lead before inference.
+The export's labels.csv must be byte-identical to data/r5/labels.csv, committed to git before this runs;
+the script stops otherwise. Every committed row is scored, whatever its review status.
 Writes eval/r5_results.json and eval/r5_predictions.csv.
 
 Fixed before any photo was collected (committed with this file):
@@ -13,6 +15,7 @@ Claim: the exact resin family on at least 85% of photos the labeller flagged leg
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import os
@@ -31,10 +34,17 @@ SCHEMA = {"type": "OBJECT", "properties": {"marking_found": {"type": "BOOLEAN"},
           "required": ["marking_found", "marking_text"]}
 
 
-def read_export(path: str):
+def read_export(path: str, committed_path: Path | None = None):
     z = zipfile.ZipFile(path)
-    rows = list(csv.DictReader(io.StringIO(z.read("labels.csv").decode("utf-8"))))
-    return z, rows
+    exported = z.read("labels.csv")
+    committed_path = committed_path or ROOT / "data" / "r5" / "labels.csv"
+    if not committed_path.exists():
+        raise SystemExit("Commit the export's labels.csv as data/r5/labels.csv before running inference.")
+    committed = committed_path.read_bytes().replace(b"\r\n", b"\n")
+    if hashlib.sha256(exported.replace(b"\r\n", b"\n")).hexdigest() != hashlib.sha256(committed).hexdigest():
+        raise SystemExit("labels.csv in the export differs from the committed data/r5/labels.csv. Stopping.")
+    rows = list(csv.DictReader(io.StringIO(exported.decode("utf-8"))))
+    return z, rows, hashlib.sha256(committed).hexdigest()
 
 
 def main(path: str) -> None:
@@ -43,9 +53,8 @@ def main(path: str) -> None:
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     prompt = (ROOT / "eval" / "r5_prompt.txt").read_text(encoding="utf-8")
     resins = load_resins()
-    z, rows = read_export(path)
-    rows = [r for r in rows if r["status"] != "rejected"]
-    preds = []
+    z, rows, labels_sha = read_export(path)
+    preds, errors = [], 0
     for r in rows:
         photo = z.read(f"photos/{r['photo_file']}")
         for attempt in range(3):
@@ -59,11 +68,13 @@ def main(path: str) -> None:
             except Exception as exc:  # noqa: BLE001
                 if attempt == 2:
                     out = {"marking_found": False, "marking_text": f"ERROR: {type(exc).__name__}"}
+                    errors += 1
                 time.sleep(4 * (attempt + 1))
         text = out.get("marking_text", "") if out.get("marking_found") else ""
         fam = family_for_marking(text, resins) or "None"
         preds.append({"submission_id": r["submission_id"], "photo_file": r["photo_file"], "label_family": r["resin_family"],
-                      "label_legible": r["legible"], "model_marking_text": out.get("marking_text", ""),
+                      "label_legible": r["legible"], "review_status": r["status"],
+                      "model_marking_text": out.get("marking_text", ""),
                       "model_found": out.get("marking_found"), "predicted_family": fam})
 
     legible = [p for p in preds if str(p["label_legible"]).lower() in ("true", "yes")]
@@ -71,7 +82,8 @@ def main(path: str) -> None:
     majority = Counter(p["label_family"] for p in legible).most_common(1)[0] if legible else ("", 0)
     acc = len(correct) / len(legible) if legible else 0.0
     result = {
-        "model": MODEL, "photos": len(preds), "legible_by_label": len(legible),
+        "model": MODEL, "labels_sha256": labels_sha, "photos": len(preds), "legible_by_label": len(legible),
+        "api_errors": errors, "review_status_counts": Counter(p["review_status"] for p in preds).most_common(),
         "share_not_legible": round(1 - len(legible) / len(preds), 4) if preds else None,
         "accuracy_on_legible": round(acc, 4), "claim_met": acc >= 0.85,
         "majority_baseline": {"family": majority[0], "accuracy": round(majority[1] / len(legible), 4) if legible else None},
