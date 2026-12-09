@@ -184,8 +184,7 @@ def main() -> None:
     report["hard_subset"] = {sp: {"units": int((split == sp).sum()),
                                   "nearest_train_below_0.6": int(((split == sp) & (nearest < 0.6)).sum())}
                              for sp in ("calibration", "test")}
-    # Targets after the same median aggregation, so training cannot drift from G1 (PolyOmics, CC BY 4.0; see NOTICE.md).
-    agg[TARGETS].round(6).to_csv(ROOT / "data" / "targets.csv.gz", compression="gzip")
+    # Targets are written by scripts/make_targets.py (shared QC in lattice/targets.py), not here.
     manifest.to_csv(ROOT / "data" / "split_manifest.csv.gz", index=False, compression="gzip")
     agg_split = agg.assign(split=split)
     report["split_units"] = {k: int((split == k).sum()) for k in FRACTIONS}

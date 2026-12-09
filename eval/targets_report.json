@@ -1,0 +1,40 @@
+{
+  "rows_dropped_by_rule": {
+    "tg": 1414,
+    "density": 8,
+    "bulk_modulus": 1,
+    "thermal_conductivity": 41
+  },
+  "units": 82441,
+  "units_with_any_target": 82441,
+  "target_counts_by_split": {
+    "train": {
+      "tg": 34750,
+      "density": 57279,
+      "bulk_modulus": 57286,
+      "thermal_conductivity": 49842,
+      "sp_total": 42835
+    },
+    "validation": {
+      "tg": 4587,
+      "density": 8187,
+      "bulk_modulus": 8187,
+      "thermal_conductivity": 7032,
+      "sp_total": 6033
+    },
+    "calibration": {
+      "tg": 5395,
+      "density": 8783,
+      "bulk_modulus": 8782,
+      "thermal_conductivity": 7368,
+      "sp_total": 6521
+    },
+    "test": {
+      "tg": 4743,
+      "density": 8184,
+      "bulk_modulus": 8184,
+      "thermal_conductivity": 7032,
+      "sp_total": 6139
+    }
+  }
+}
