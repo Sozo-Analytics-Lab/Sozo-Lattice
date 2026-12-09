@@ -100,7 +100,7 @@ Tested on Python 3.12 with the versions in `requirements.txt`. From a fresh clon
 ```
 git clone -b v1.2 https://github.com/Sozo-Analytics-Lab/Sozo-Lattice.git
 cd Sozo-Lattice
-pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu   # CPU build; skip on Windows or macOS
+pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu   # CPU build for Linux; on Windows and macOS the plain requirements install is CPU already
 pip install -r requirements.txt
 python scripts/evaluate.py --device cpu
 ```
@@ -118,7 +118,7 @@ Put each file anywhere and pass its path. The script checks every file's SHA-256
 | `--ords CSV` | `OpenRepairData_v0.3_aggregate_202607_eee.csv` (80 MB, 416,282 rows) | https://github.com/openrepair/data (also inside the zip at https://openrepair.org/open-data/downloads/) | R4 and the prior table |
 | `--polyomics PARQUET` | `all_data.parquet` (117 MB) | https://huggingface.co/datasets/yhayashi1986/PolyOmics, DOI [10.57967/hf/7475](https://doi.org/10.57967/hf/7475) | Confirms the R3 MD row is empty |
 
-The Open Repair Alliance replaces its export as new data arrives. R4 checks row counts exactly, so a later export will fail them. Use the July 2026 file, SHA-256 `c1362071b53405619e1fa89f8a0b6d0c6ebdfec71b6002e3458223654a29a157`.
+The Open Repair Alliance replaces its export as new data arrives. Once it does, recover the July 2026 file from the git history of https://github.com/openrepair/data. R4 checks row counts exactly, so a later export will fail them. Use the July 2026 file, SHA-256 `c1362071b53405619e1fa89f8a0b6d0c6ebdfec71b6002e3458223654a29a157`.
 
 PolyOmics is not needed for the main check. The targets the model was scored on are committed in `data/targets.csv.gz`. To rebuild them and the split from PolyOmics, run `scripts/make_split.py`, `scripts/make_targets.py` and `scripts/check_split.py` (usage in each file's docstring). They write over the committed files, so `git status` and `git diff --stat` then show any difference. The split step took about 7 minutes in the G1 run.
 

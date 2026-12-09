@@ -50,7 +50,9 @@ from scripts.train_g2 import TARGETS, conformal_q, gnn_predict, load, mae  # noq
 
 ABS_TOL = {"brier": 1e-6, "cov": 0.002, "rho": 0.005, "delta": 0.002, "p4": 1e-4}
 REL_TOL = 1e-3
-KNOWN_SHA256 = {   # inputs the published run used; a different file is flagged, not refused
+# Hashes of the files the published run used. A differing CSV or parquet adds a note; a differing
+# lgbm_<target>.txt is a table row checked exactly, so it fails the run.
+KNOWN_SHA256 = {
     "lamalab": "c25972ae5de51fd574564eefbffdaf1a5190ccb095cb4d612735bacb722fdc5c",
     "ords": "c1362071b53405619e1fa89f8a0b6d0c6ebdfec71b6002e3458223654a29a157",
     "polyomics": "08d1a1dc39a8d37d47cf03b0073d8e89d7c34c183171a793992cc5783f05b77e",

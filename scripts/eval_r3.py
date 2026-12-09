@@ -34,7 +34,7 @@ def compute(parquet: str | None, lgbm_path: str | None, device: str = "cpu") -> 
     ev["oligomer"] = ev["psmiles"].map(P.oligomer)
 
     ck = torch.load(ROOT / "weights" / "lattice_v1_2_encoder.pt", map_location="cpu", weights_only=True)
-    model = LatticeEncoder(len(TARGETS))
+    model = LatticeEncoder(len(TARGETS), **ck["config"])
     model.load_state_dict(ck["state_dict"]); model.eval()
     mu, sd = np.asarray(ck["mu"], np.float32), np.asarray(ck["sd"], np.float32)
     j = TARGETS.index("sp_total")
