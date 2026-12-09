@@ -105,7 +105,7 @@ pip install -r requirements.txt
 python scripts/evaluate.py --device cpu
 ```
 
-This recomputes R1 (GNN and train mean), R2 and R3 (GNN and train mean) from the committed weights, split manifest and targets. It prints recomputed against published numbers and exits non-zero if any row differs beyond a fixed tolerance. The tolerances are listed at the top of `scripts/evaluate.py`: relative 0.1% on MAE and quantiles, absolute 1e-6 on R4 Brier scores, 0.2 points on coverage, 0.005 on Spearman, exact on counts. On a laptop CPU this takes about 4 minutes, most of it building graphs and running the encoder on 16,967 units.
+This recomputes R1 (GNN and train mean), R2 and R3 (GNN and train mean) from the committed weights, split manifest and targets. It prints recomputed against published numbers and exits non-zero if any row differs beyond a fixed tolerance. The tolerances are listed at the top of `scripts/evaluate.py`: relative 0.1% on MAE and quantiles, absolute 1e-6 on R4 Brier scores, 0.2 points on coverage, 0.005 on Spearman, exact on counts. On a laptop CPU this took 2 minutes 20 seconds in the G5 fresh-clone run, most of it building graphs and running the encoder on 16,967 units.
 
 ### Optional downloads
 
