@@ -113,3 +113,43 @@ Change made at Gate G4 (9 December 2026), before any R5 photo was collected:
    - Inference uses `gemini-3.8-flash` at temperature 0 with the JSON schema in `scripts/eval_r5.py` and the prompt in `eval/r5_prompt.txt`, both committed here.
    - The transcribed marking maps to a family through `lattice/sozograph_bridge.family_for_marking` over `data/resin_codes.csv`. Blends, polymers outside the table and a lone triangle 7 map to "Other", as in the labelling brief. An empty or unreadable marking maps to "None". ABS has no single repeat unit, so it maps to a family but not to a Lattice prediction.
 
+Change made on 9 December 2026, before any R6 feature was computed and before any R6 outcome was examined:
+
+9. **R6 registered alongside R5.**
+   - **R5 stands as registered** and runs if the labelled photos are in before the freeze. Helpers recruited by the Science Lead may take photos. They consent to CC BY 4.0 publication without their names, and send their photos to her. She labels every photo and uploads it to the `r5-resin-markings` campaign herself. If the photos miss the freeze, R5 is reported as not run.
+   - **R6: do plastics carry repair signal across product types?**
+     - **Composition data:** `data/product_materials.csv`, compiled before this run from two open-access sources and cited per row. Boudewijn et al. 2022 (Sustainability 14(12):7054, Table 6, CC BY 4.0) and Neve et al. 2025 (Recycling 10(4):148, Table 3).
+     - **Category coverage:** composition is assigned only where the printed source category clearly names the ORDS product category:
+       - Vacuum
+       - Coffee maker
+       - Iron
+       - Toaster
+       - Portable radio (source "Radio")
+       - Mobile (source "Cellphone")
+       - Printer/scanner
+       - Desktop computer
+       - Flat screen (LCD TV, LCD monitor, Televisions, Monitors)
+       - Toy
+       - Small home electrical (source "Small household appliances")
+
+       All other categories are excluded from R6.
+     - **Combining sources:** each source row is renormalised over its identified polymers, and the rows for a category are averaged with equal weight. "Styrenics" splits into ABS (the share printed in parentheses) and HIPS/PS (the rest).
+     - **Material features:** two features, composition-weighted means of Lattice v1.2 predicted Tg and predicted sp_total. Each family uses one repeat unit:
+       - HIPS/PS: PS
+       - PA: PA6
+       - PP, PE, PC and POM: their own repeat units
+       - ABS: 0.55 PS + 0.25 PAN + 0.20 polybutadiene
+       - PC/ABS: 0.5 PC + 0.5 ABS
+       - PPE/PS: PS (PPE has no PolyOmics-trained check here)
+       - Other or unidentified: excluded before renormalising
+     - **Outcome:** the R4 label (fixed at the event), over every ORDS v0.3 powered record up to 2025 with a known status in the 11 categories.
+     - **Test:** leave one category out. For each held-out category, two logistic regressions are fitted on the other ten categories. The baseline uses age band only (the R4 bands). The material model uses age band plus the two standardised material features. Each predicts the held-out category's records.
+     - **Claim:** the material model has a lower record-weighted Brier score than the baseline across held-out categories. The 95% bootstrap interval of the difference, resampling categories 2,000 times with seed 20261208, must exclude zero.
+     - **Also reported:**
+       - the unweighted mean over categories;
+       - each category's result;
+       - a permutation control, the same test with material features shuffled across categories, 200 times;
+       - all five Lattice properties instead of two;
+       - the structural-fault subset: records whose problem text contains any word in `eval/structural_fault_words.txt` (English, German and Dutch words for cracks, casings, hinges, handles, lids, clips and plastic).
+     - **Limit:** with 11 categories, R6 can show a direction, not establish a law.
+

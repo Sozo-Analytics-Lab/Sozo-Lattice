@@ -1,0 +1,75 @@
+category,source,source_row,polymer,percent
+Vacuum,Boudewijn2022 T6,Vacuum cl. [9/11],ABS,25
+Vacuum,Boudewijn2022 T6,Vacuum cl. [9/11],HIPS_PS,4
+Vacuum,Boudewijn2022 T6,Vacuum cl. [9/11],PC,2
+Vacuum,Boudewijn2022 T6,Vacuum cl. [9/11],PE,2
+Vacuum,Boudewijn2022 T6,Vacuum cl. [9/11],PP,13
+Vacuum,Boudewijn2022 T6,Vacuum cl. [34],ABS,40
+Vacuum,Boudewijn2022 T6,Vacuum cl. [34],PA,3
+Vacuum,Boudewijn2022 T6,Vacuum cl. [34],PE,1
+Vacuum,Boudewijn2022 T6,Vacuum cl. [34],PP,49
+Vacuum,Boudewijn2022 T6,Vacuum cl. [46],ABS,95
+Vacuum,Boudewijn2022 T6,Vacuum cl. [46],PP,5
+Coffee maker,Boudewijn2022 T6,Coffee m. [34],ABS,1
+Coffee maker,Boudewijn2022 T6,Coffee m. [34],PP,98
+Coffee maker,Boudewijn2022 T6,Coffee m. [46],ABS,2
+Coffee maker,Boudewijn2022 T6,Coffee m. [46],PP,98
+Iron,Boudewijn2022 T6,Iron [34],ABS,5
+Iron,Boudewijn2022 T6,Iron [34],PC,3
+Iron,Boudewijn2022 T6,Iron [34],PP,53
+Iron,Boudewijn2022 T6,Iron [46],ABS,11
+Iron,Boudewijn2022 T6,Iron [46],PC_ABS,33
+Iron,Boudewijn2022 T6,Iron [46],PP,56
+Toaster,Boudewijn2022 T6,Toaster [9/11],ABS,17
+Toaster,Boudewijn2022 T6,Toaster [9/11],HIPS_PS,3
+Toaster,Boudewijn2022 T6,Toaster [9/11],PA,1
+Toaster,Boudewijn2022 T6,Toaster [9/11],PC,6
+Toaster,Boudewijn2022 T6,Toaster [9/11],PE,1
+Toaster,Boudewijn2022 T6,Toaster [9/11],PP,42
+Portable radio,Boudewijn2022 T6,Radio [11],ABS,54
+Portable radio,Boudewijn2022 T6,Radio [11],HIPS_PS,15
+Portable radio,Boudewijn2022 T6,Radio [11],PC,3
+Portable radio,Boudewijn2022 T6,Radio [11],PP,2
+Mobile,Boudewijn2022 T6,Cellphone [9/11],ABS,16
+Mobile,Boudewijn2022 T6,Cellphone [9/11],HIPS_PS,5
+Mobile,Boudewijn2022 T6,Cellphone [9/11],PA,1
+Mobile,Boudewijn2022 T6,Cellphone [9/11],PC,9
+Mobile,Boudewijn2022 T6,Cellphone [9/11],PP,1
+Mobile,Boudewijn2022 T6,Cellphone [53],ABS,1
+Mobile,Boudewijn2022 T6,Cellphone [53],PA,3
+Mobile,Boudewijn2022 T6,Cellphone [53],PC,30
+Mobile,Boudewijn2022 T6,Cellphone [53],PC_ABS,42
+Mobile,Boudewijn2022 T6,Cellphone [53],PE,5
+Printer/scanner,Boudewijn2022 T6,Printer [9/11],ABS,38
+Printer/scanner,Boudewijn2022 T6,Printer [9/11],HIPS_PS,23
+Printer/scanner,Boudewijn2022 T6,Printer [9/11],PC,6
+Printer/scanner,Boudewijn2022 T6,Printer [9/11],PE,1
+Printer/scanner,Boudewijn2022 T6,Printer [9/11],PP,1
+Printer/scanner,Neve2025 T3,Printers/faxes,ABS,80
+Printer/scanner,Neve2025 T3,Printers/faxes,PC_ABS,13
+Desktop computer,Boudewijn2022 T6,Desktop PC [9/11],ABS,34
+Desktop computer,Boudewijn2022 T6,Desktop PC [9/11],HIPS_PS,5
+Desktop computer,Boudewijn2022 T6,Desktop PC [9/11],PC,5
+Desktop computer,Boudewijn2022 T6,Desktop PC [9/11],PE,1
+Desktop computer,Boudewijn2022 T6,Desktop PC [46],ABS,100
+Desktop computer,Neve2025 T3,Computers,ABS,50
+Desktop computer,Neve2025 T3,Computers,PC_ABS,35
+Desktop computer,Neve2025 T3,Computers,HIPS_PS,15
+Flat screen,Boudewijn2022 T6,LCD TV [11],ABS,15
+Flat screen,Boudewijn2022 T6,LCD TV [11],HIPS_PS,9
+Flat screen,Boudewijn2022 T6,LCD TV [11],PC,6
+Flat screen,Boudewijn2022 T6,LCD TV [11],PP,1
+Flat screen,Boudewijn2022 T6,LCD monitor [11],ABS,20
+Flat screen,Boudewijn2022 T6,LCD monitor [11],HIPS_PS,3
+Flat screen,Boudewijn2022 T6,LCD monitor [11],PC,3
+Flat screen,Neve2025 T3,Televisions,HIPS_PS,63
+Flat screen,Neve2025 T3,Televisions,PC_ABS,32
+Flat screen,Neve2025 T3,Monitors,PC_ABS,90
+Flat screen,Neve2025 T3,Monitors,ABS,5
+Flat screen,Neve2025 T3,Monitors,HIPS_PS,5
+Toy,Neve2025 T3,Toys,ABS,70
+Toy,Neve2025 T3,Toys,HIPS_PS,10
+Toy,Neve2025 T3,Toys,PA,5
+Small home electrical,Neve2025 T3,Small household appliances,PA,19
+Small home electrical,Neve2025 T3,Small household appliances,ABS,17
+Small home electrical,Neve2025 T3,Small household appliances,PC,10

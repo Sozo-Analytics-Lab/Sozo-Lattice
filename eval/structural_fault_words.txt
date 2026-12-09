@@ -1,0 +1,36 @@
+# Problem-text words marking a structural or plastic fault (R6 subset, pre-registered 2026-12-09).
+# English
+crack
+cracked
+casing
+case
+housing
+hinge
+handle
+lid
+clip
+clips
+snapped
+plastic
+cover
+# German
+riss
+gerissen
+gebrochen
+gehäuse
+scharnier
+griff
+deckel
+kunststoff
+plastik
+abgebrochen
+# Dutch
+scheur
+gescheurd
+gebroken
+behuizing
+scharnier
+handvat
+deksel
+kunststof
+afgebroken
