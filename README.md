@@ -151,7 +151,6 @@ The published GNN was trained in 1,013 s on a Kaggle Tesla T4 (`scripts/train_g2
 
 ## Licences
 
-- R5, the resin-marking photo benchmark in Harare (registered, unrun; change 13).
 - Code: MIT (`LICENSE`). The root licence states its scope: it does not cover the folders and files below.
 - Derived from PolyOmics, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): `weights/lattice_v1_2_encoder.pt`, `weights/conformal_quantiles.json`, `data/targets.csv.gz`, `data/split_manifest.csv.gz`, `data/heldout_removed.csv` and the five LightGBM release assets. Source: PolyOmics, © 2026 The RadonPy Consortium, DOI [10.57967/hf/7475](https://doi.org/10.57967/hf/7475); R. Yoshida, Y. Hayashi, et al., arXiv:2511.11626 (2025). Changes are listed in `NOTICE.md`.
 - `ords_prior/`: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), derived from the Open Repair Alliance ORDS v0.3 data, https://github.com/openrepair/data. The MIT licence does not cover that folder. Attribution and changes are in `ords_prior/LICENSE`.
@@ -160,6 +159,7 @@ The published GNN was trained in 1,013 s on a Kaggle Tesla T4 (`scripts/train_g2
 
 ## Deferred to 2027
 
+- R5, the resin-marking photo benchmark in Harare (registered, unrun; change 13).
 - Field survival claims, including the 30 and 90 day study and the PP/PE against ABS/PS test at 300 followed repairs.
 - Measured effects of competence adaptation on real users.
 - Phone fractography and the Harare load-cell rig.
