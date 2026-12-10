@@ -172,3 +172,7 @@ Change made at Gate G5 (9 December 2026), after every registered result was publ
     - `sim2real_tg.mean_bias_K` (139.66 K) and `sim2real_tg.unmapped_mae_K` (142.07 K) were recomputed on CPU from the committed `weights/lattice_v1_2_encoder.pt` with the same `sim2real` routine, which now also returns them. The rerun reproduced every existing `sim2real_tg` field: n, Spearman ρ and the mapped MAE to the 6th digit, and n_fit and n_eval exactly.
     - `n_per_target` gives the non-missing target count per target for the test split, the hard subset and the calibration split, counted from `data/targets.csv.gz`.
     - `scripts/evaluate.py` checks all of these fields.
+
+Change made at release (10 December 2026). No model was retrained and no registered number changed:
+
+13. **R5 deferred to 2027, unrun.** No field photos were collected before the v1.2 freeze. R5 has not run and no photo or label exists. The registration stands unchanged: the claim, the Science Lead answer key, the label and photo hash lock and the harness `scripts/eval_r5.py` carry over to the 2027 field study. v1.2.0 is released with R1 to R4 as the complete set of results.

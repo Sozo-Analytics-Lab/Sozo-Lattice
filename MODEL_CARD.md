@@ -125,9 +125,9 @@ The claim is met. The effect is negligible. Age is missing for 66% of 2025 recor
 
 A secondary model adding problem-note text reaches Brier 0.161. Notes are often written after the repair and can leak the outcome, even with outcome words removed. This number is a leakage caution only. The outcome-word filter is English, so notes in other languages can still carry outcome words. Its vocabulary and weights are not published.
 
-### R5: resin marking photos (pending)
+### R5: resin marking photos (deferred to 2027)
 
-Gemini (`gemini-3.8-flash`, temperature 0, committed prompt and schema) reads moulded resin markings in phone photos taken in Harare. The answer key is the Science Lead's own locked reading of each photo in Sozo Field. Claim: the exact resin family on at least 85% of photos she marks legible. The harness (`scripts/eval_r5.py`) runs once, after collection. No result exists yet.
+Gemini (`gemini-3.8-flash`, temperature 0, committed prompt and schema) reads moulded resin markings in phone photos to be taken in Harare. The answer key is the Science Lead's own locked reading of each photo in Sozo Field. Claim: the exact resin family on at least 85% of photos she marks legible. The harness (`scripts/eval_r5.py`) runs once, after collection. No photos were collected before release, so no result exists. R5 carries over unchanged to the 2027 field study (`PREREGISTRATION.md`, change 13).
 
 ### R6: material signal across product types (paused)
 
@@ -164,6 +164,7 @@ Registered in change 9. A pre-run audit found a wrong table citation, two mappin
 
 ## Deferred to 2027
 
+- R5, the resin-marking photo benchmark in Harare (registered, unrun; change 13).
 - Field survival claims, including the 30 and 90 day study and the PP/PE against ABS/PS test at 300 followed repairs.
 - Measured effects of competence adaptation on real users.
 - Phone fractography and the Harare load-cell rig.

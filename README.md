@@ -38,7 +38,7 @@ Not every unit has every target. Test units with a value: Tg 4,743, density 8,18
 | R2 | Do intervals at nominal 90% cover 87 to 93%? | **Missed on Tg** (95.6%). Intervals are reported as measured |
 | R3 | Does it recover solubility parameters of plastics it never saw? | **Met narrowly** (Spearman 0.685, n = 10) |
 | R4 | Is there outcome signal in public repair data? | **Met, negligible effect** (Brier gain 0.00017) |
-| R5 | Can a phone photo become a polymer? | **Pending.** Photos are being collected |
+| R5 | Can a phone photo become a polymer? | **Deferred to 2027.** No field photos were collected before release (change 13) |
 | R6 | Do plastics carry repair signal across product types? | **Paused** after audit. Not run |
 
 ### R1: test MAE, GNN against LightGBM and the train mean
@@ -89,7 +89,7 @@ A secondary model that adds problem-note text reaches Brier 0.161. Volunteers of
 
 ### R5 and R6
 
-**R5** asks whether Gemini can read the exact resin family from phone photos of moulded resin markings in Harare. The Science Lead's own verified reading of each photo is the answer key. The harness is committed in `scripts/eval_r5.py` and runs once, after collection. It has not run.
+**R5** asks whether Gemini can read the exact resin family from phone photos of moulded resin markings in Harare. The Science Lead's own verified reading of each photo is the answer key. The harness is committed in `scripts/eval_r5.py` and runs once, after collection. No photos were collected before release, so R5 has not run. It carries over unchanged to the 2027 field study (change 13).
 
 **R6** asked whether material properties carry repair signal across product categories. A pre-run audit found a wrong citation, two indefensible category mappings, confounding by product complexity and an anti-conservative bootstrap (change 11 in `PREREGISTRATION.md`). R6 has not run. A redesign will be registered before any run.
 
@@ -98,7 +98,7 @@ A secondary model that adds problem-note text reaches Brier 0.161. Volunteers of
 Tested on Python 3.12 with the versions in `requirements.txt`. From a fresh clone, on CPU:
 
 ```
-git clone -b v1.2 https://github.com/Sozo-Analytics-Lab/Sozo-Lattice.git
+git clone -b v1.2.0 https://github.com/Sozo-Analytics-Lab/Sozo-Lattice.git
 cd Sozo-Lattice
 pip install torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu   # CPU build for Linux; on Windows and macOS the plain requirements install is CPU already
 pip install -r requirements.txt
@@ -151,6 +151,7 @@ The published GNN was trained in 1,013 s on a Kaggle Tesla T4 (`scripts/train_g2
 
 ## Licences
 
+- R5, the resin-marking photo benchmark in Harare (registered, unrun; change 13).
 - Code: MIT (`LICENSE`). The root licence states its scope: it does not cover the folders and files below.
 - Derived from PolyOmics, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): `weights/lattice_v1_2_encoder.pt`, `weights/conformal_quantiles.json`, `data/targets.csv.gz`, `data/split_manifest.csv.gz`, `data/heldout_removed.csv` and the five LightGBM release assets. Source: PolyOmics, © 2026 The RadonPy Consortium, DOI [10.57967/hf/7475](https://doi.org/10.57967/hf/7475); R. Yoshida, Y. Hayashi, et al., arXiv:2511.11626 (2025). Changes are listed in `NOTICE.md`.
 - `ords_prior/`: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), derived from the Open Repair Alliance ORDS v0.3 data, https://github.com/openrepair/data. The MIT licence does not cover that folder. Attribution and changes are in `ords_prior/LICENSE`.
